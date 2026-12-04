@@ -35,7 +35,7 @@ public class SnapshotScreen extends Screen {
     @Override
     public void render(GuiGraphics graphics, int pMouseX, int pMouseY, float pPartialTick) {
         this.renderBackground(graphics, pMouseX, pMouseY, pPartialTick);
-        graphics.drawCenteredString(this.font, "Welcome.", this.width / 2, 260, 16777215);
+        graphics.drawCenteredString(this.font, "Welcome!", this.width / 2, 260, 16777215);
         graphics.drawCenteredString(this.font, "This is an incomplete build of Deep Aether,", this.width / 2, 280, 16777215);
         graphics.drawCenteredString(this.font, "so remember to backup your worlds!", this.width / 2, 300, 16719360);
 

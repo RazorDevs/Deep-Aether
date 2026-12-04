@@ -82,7 +82,7 @@ dependencies {
     compileOnly("me.shedaniel.cloth:cloth-config-neoforge:${cloth_config_version}")
 
     //Included Dependencies
-    implementation(files("libs/aerolith-0.0.1.jar"))
+    implementation(files("libs/aerolith-1.21.1-0.0.2.jar"))
 
     implementation "com.terraformersmc:biolith-neoforge:${project.biolith_version}"
     jarJar("com.terraformersmc:biolith-neoforge:${project.biolith_version}") {

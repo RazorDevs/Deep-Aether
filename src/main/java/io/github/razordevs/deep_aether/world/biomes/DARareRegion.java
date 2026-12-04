@@ -1,6 +1,6 @@
 package io.github.razordevs.deep_aether.world.biomes;
 
-import io.github.razordevs.aerolith.biome.BiomePlacementHelper;
+import io.github.razordevs.aerolith.biome.AeroBiomeAPI;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
@@ -51,6 +51,6 @@ public class DARareRegion {
     }
 
     private static void addBiome(Climate.ParameterPoint parameters, ResourceKey<Biome> biome) {
-        BiomePlacementHelper.addAether(biome, parameters);
+        AeroBiomeAPI.addBiome(biome, parameters);
     }
 }

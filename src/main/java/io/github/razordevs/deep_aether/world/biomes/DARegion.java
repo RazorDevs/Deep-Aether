@@ -1,7 +1,7 @@
 package io.github.razordevs.deep_aether.world.biomes;
 
 import com.aetherteam.aether.data.resources.registries.AetherBiomes;
-import io.github.razordevs.aerolith.biome.BiomePlacementHelper;
+import io.github.razordevs.aerolith.biome.AeroBiomeAPI;
 import io.github.razordevs.deep_aether.DeepAetherConfig;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
@@ -35,7 +35,7 @@ public class DARegion {
         addBiome(new Climate.ParameterPoint(tCenter, Climate.Parameter.span(-1.5F, -0.3F), fullRange, fullRange, fullRange, fullRange, 0),
                 AetherBiomes.SKYROOT_FOREST);
         addBiome(new Climate.ParameterPoint(tCenter, Climate.Parameter.span(-0.3F, 0.3F), fullRange, fullRange, fullRange, fullRange, 0),
-                DABiomes.AERLAVENDER_FIELDS); // Central, very common, but highly fragmented
+                DABiomes.AERLAVENDER_FIELDS);
         addBiome(new Climate.ParameterPoint(tCenter, Climate.Parameter.span(0.3F, 1.5F), fullRange, fullRange, fullRange, fullRange, 0),
                 AetherBiomes.SKYROOT_FOREST);
 
@@ -44,7 +44,7 @@ public class DARegion {
         addBiome(new Climate.ParameterPoint(tWarm, Climate.Parameter.span(-0.4F, 0.0F), fullRange, fullRange, fullRange, fullRange, 0),
                 DABiomes.AERGLOW_FOREST);
         addBiome(new Climate.ParameterPoint(tWarm, Climate.Parameter.span(0.0F, 0.5F), fullRange, fullRange, fullRange, fullRange, 0),
-                DABiomes.AERLAVENDER_FIELDS); // Bleeds into the Center row
+                DABiomes.AERLAVENDER_FIELDS);
         addBiome(new Climate.ParameterPoint(tWarm, Climate.Parameter.span(0.5F, 1.5F), fullRange, fullRange, fullRange, fullRange, 0),
                 AetherBiomes.SKYROOT_FOREST);
 
@@ -74,10 +74,10 @@ public class DARegion {
     }
 
     private static void addBiome(Climate.ParameterPoint parameters, ResourceKey<Biome> biome) {
-        BiomePlacementHelper.addAether(biome, parameters);
+        AeroBiomeAPI.addBiome(biome, parameters);
     }
 
     private static void replaceBiome(ResourceKey<Biome> biomeToReplace, ResourceKey<Biome> newBiome) {
-        BiomePlacementHelper.replaceAether(biomeToReplace, newBiome);
+        AeroBiomeAPI.replaceBiome(biomeToReplace, newBiome);
     }
 }

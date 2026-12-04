@@ -6,7 +6,7 @@ import com.aetherteam.aether.entity.AetherEntityTypes;
 import com.aetherteam.aether.item.AetherItems;
 import com.google.common.reflect.Reflection;
 import com.mojang.logging.LogUtils;
-import io.github.razordevs.aerolith.surface.AetherSurfaceGeneration;
+import io.github.razordevs.aerolith.surface.AeroSurfaceRuleAPI;
 import io.github.razordevs.deep_aether.advancement.DAAdvancementTriggers;
 import io.github.razordevs.deep_aether.block.behavior.DADispenseBehaviors;
 import io.github.razordevs.deep_aether.block.behavior.DaCauldronInteraction;
@@ -212,7 +212,7 @@ public class DeepAether {
             DARegion.addBiomes();
 			if(!DeepAetherConfig.COMMON.disable_storm_cloud_and_skyroot_rainforest_biomes.get())
                 DARareRegion.addBiomes();
-			AetherSurfaceGeneration.addAetherSurfaceRules(ResourceLocation.fromNamespaceAndPath("aether", "rules/aether"), DASurfaceData.makeRules());
+			AeroSurfaceRuleAPI.addSurfaceRules(ResourceLocation.fromNamespaceAndPath("aether", "rules/aether"), DASurfaceData.makeRules());
 			DAItems.registerAccessories();
 		});
 	}
@@ -222,9 +222,6 @@ public class DeepAether {
 		this.getFlawlessBossDrop(AetherEntityTypes.VALKYRIE_QUEEN.get(), DeepAetherConfig.COMMON.valkyrie_queen_flawless_boss_drop.get(), DAItems.MEDAL_OF_HONOR.get());
 		this.getFlawlessBossDrop(AetherEntityTypes.SUN_SPIRIT.get(), DeepAetherConfig.COMMON.sun_spirit_flawless_boss_drop.get(), DAItems.SUN_CORE.get());
 		this.getFlawlessBossDrop(DAEntities.EOTS_CONTROLLER.get(), DeepAetherConfig.COMMON.eots_flawless_boss_drop.get(), DAItems.FLOATY_SCARF.get());
-
-		//if(ModList.get().isLoaded(DeepAether.LOST_AETHER_CONTENT)){}
-			//this.getFlawlessBossDrop(LCEntityTypes.AERWHALE_KING, DeepAetherConfig.COMMON.aerwhale_king_flawless_boss_drop.get(), DAItems.AERWHALE_SADDLE.get());
 	}
 
 	private void registerFluidInteractions(){
