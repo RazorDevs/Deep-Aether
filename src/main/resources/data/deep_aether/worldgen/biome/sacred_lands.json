@@ -36,7 +36,9 @@
       "aether:ambrosium_ore",
       "aether:gravitite_ore"
     ],
-    [],
+    [
+      "deep_aether:lake_oasis"
+    ],
     [
       "aether:water_spring"
     ],

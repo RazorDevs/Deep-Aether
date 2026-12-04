@@ -18,8 +18,8 @@ import io.github.razordevs.deep_aether.init.DABlocks;
 import io.github.razordevs.deep_aether.world.feature.DAFeatureStates;
 import io.github.razordevs.deep_aether.world.feature.DAFeatures;
 import io.github.razordevs.deep_aether.world.feature.features.configuration.AercloudCloudConfiguration;
-import io.github.razordevs.deep_aether.world.feature.features.configuration.DAHugeMushroomFeatureConfiguration;
 import io.github.razordevs.deep_aether.world.feature.features.configuration.FallenTreeConfiguration;
+import io.github.razordevs.deep_aether.world.feature.features.configuration.HugeMushroomFeatureConfiguration;
 import io.github.razordevs.deep_aether.world.feature.tree.decorators.GlowingTrunkVineDecorator;
 import io.github.razordevs.deep_aether.world.feature.tree.decorators.GlowingVineDecorator;
 import io.github.razordevs.deep_aether.world.feature.tree.decorators.SunrootHangerDecorator;
@@ -59,7 +59,15 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.*;
+import net.minecraft.world.level.levelgen.feature.configurations.BlockColumnConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.ColumnFeatureConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.RandomFeatureConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.VegetationPatchConfiguration;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.CherryFoliagePlacer;
@@ -81,7 +89,6 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.List;
 import java.util.Optional;
-
 
 
 public class DAConfiguredFeatures {
@@ -137,6 +144,7 @@ public class DAConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> TOTEM = createKey("totem");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HOLYSTONE_COLUMN = createKey("holystone_column");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HOLYSTONE_SPIKE = createKey("holystone_spike");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LAKE_OASIS = createKey("lake_oasis");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_SQUASH = createKey("patch_squash");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> AERCLOUD_CLOUD = createKey("aercloud_cloud");
@@ -178,15 +186,15 @@ public class DAConfiguredFeatures {
         register(context, SACRED_LAKE_CONFIGURATION, AetherFeatures.LAKE.get(),
                 AetherConfiguredFeatureBuilders.lake(BlockStateProvider.simple(Blocks.WATER), BlockStateProvider.simple(DAFeatureStates.AETHER_MOSS)));
 
-        FeatureUtils.register(context, HUGE_LIGHTCAP_MUSHROOM, Feature.HUGE_RED_MUSHROOM, new HugeMushroomFeatureConfiguration(
+        FeatureUtils.register(context, HUGE_LIGHTCAP_MUSHROOM, Feature.HUGE_RED_MUSHROOM, new net.minecraft.world.level.levelgen.feature.configurations.HugeMushroomFeatureConfiguration(
                         BlockStateProvider.simple(DABlocks.LIGHTCAP_MUSHROOM_BLOCK.get().defaultBlockState().setValue(HugeMushroomBlock.UP, Boolean.TRUE).setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)),
                         BlockStateProvider.simple(Blocks.MUSHROOM_STEM.defaultBlockState().setValue(HugeMushroomBlock.UP, Boolean.FALSE).setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)), 2));
 
-        FeatureUtils.register(context, HUGE_PINK_AERCLOUD_MUSHROOM, DAFeatures.IMPROVED_MUSHROOM_FEATURE.get(), new DAHugeMushroomFeatureConfiguration(
+        FeatureUtils.register(context, HUGE_PINK_AERCLOUD_MUSHROOM, DAFeatures.IMPROVED_MUSHROOM_FEATURE.get(), new HugeMushroomFeatureConfiguration(
                 BlockStateProvider.simple(DABlocks.PINK_AERCLOUD_MUSHROOM_BLOCK.get().defaultBlockState().setValue(HugeMushroomBlock.UP, Boolean.TRUE).setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)),
                 BlockStateProvider.simple(AetherBlocks.COLD_AERCLOUD.get().defaultBlockState()), BlockStateProvider.simple(DABlocks.AERCLOUD_ROOTS.get()),3, 4,3, 1));
 
-        FeatureUtils.register(context, HUGE_BLUE_AERCLOUD_MUSHROOM, DAFeatures.IMPROVED_MUSHROOM_FEATURE.get(), new DAHugeMushroomFeatureConfiguration(
+        FeatureUtils.register(context, HUGE_BLUE_AERCLOUD_MUSHROOM, DAFeatures.IMPROVED_MUSHROOM_FEATURE.get(), new HugeMushroomFeatureConfiguration(
                 BlockStateProvider.simple(DABlocks.BLUE_AERCLOUD_MUSHROOM_BLOCK.get().defaultBlockState().setValue(HugeMushroomBlock.UP, Boolean.TRUE).setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)),
                 BlockStateProvider.simple(AetherBlocks.COLD_AERCLOUD.get().defaultBlockState()), BlockStateProvider.simple(DABlocks.AERCLOUD_ROOTS.get()),2, 4, 7, 2));
 
@@ -483,13 +491,15 @@ public class DAConfiguredFeatures {
         register(context, AERCLOUD_ROOTS, DAFeatures.AERCLOUD_ROOTS.get(),
                 new AercloudConfiguration(20, SimpleStateProvider.simple(AetherBlocks.COLD_AERCLOUD.get())));
 
-        register(context, TOTEM, DAFeatures.TOTEM.get(), NoneFeatureConfiguration.INSTANCE);
+        register(context, TOTEM, DAFeatures.TOTEM.get(), FeatureConfiguration.NONE);
 
         register(context, HOLYSTONE_COLUMN, DAFeatures.HOLYSTONE_COLUMN.get(), new ColumnFeatureConfiguration(
                 ConstantInt.of(1), UniformInt.of(5, 10)
         ));
 
         register(context, HOLYSTONE_SPIKE, DAFeatures.HOLYSTONE_SPIKE.get(), FeatureConfiguration.NONE);
+
+        register(context, LAKE_OASIS, DAFeatures.LAKE_OASIS.get(), FeatureConfiguration.NONE);
     }
     private static <FC extends FeatureConfiguration, F extends Feature<FC>> void register(BootstrapContext<ConfiguredFeature<?, ?>> context, ResourceKey<ConfiguredFeature<?, ?>> key, F feature, FC configuration) {
         context.register(key, new ConfiguredFeature<>(feature, configuration));

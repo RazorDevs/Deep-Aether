@@ -4,7 +4,7 @@ import com.aetherteam.aether.block.AetherBlocks;
 import com.google.common.collect.Lists;
 import com.mojang.serialization.Codec;
 import io.github.razordevs.deep_aether.init.DABlocks;
-import io.github.razordevs.deep_aether.world.feature.features.configuration.DAHugeMushroomFeatureConfiguration;
+import io.github.razordevs.deep_aether.world.feature.features.configuration.HugeMushroomFeatureConfiguration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -15,23 +15,22 @@ import net.minecraft.world.level.block.HugeMushroomBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.HugeMushroomFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class DAHugeMushroomFeature extends Feature<DAHugeMushroomFeatureConfiguration> {
-    public DAHugeMushroomFeature(Codec<DAHugeMushroomFeatureConfiguration> configuration) {
+public class HugeMushroomFeature extends Feature<HugeMushroomFeatureConfiguration> {
+    public HugeMushroomFeature(Codec<HugeMushroomFeatureConfiguration> configuration) {
         super(configuration);
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<DAHugeMushroomFeatureConfiguration> pContext) {
+    public boolean place(FeaturePlaceContext<HugeMushroomFeatureConfiguration> pContext) {
         WorldGenLevel worldgenlevel = pContext.level();
         BlockPos blockpos = pContext.origin();
         RandomSource randomsource = pContext.random();
-        DAHugeMushroomFeatureConfiguration config = pContext.config();
+        HugeMushroomFeatureConfiguration config = pContext.config();
         int height = this.getTreeHeight(randomsource, config.baseHeight, config.randomHeight);
         BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
         if (!this.isValidPosition(worldgenlevel, blockpos, height, blockpos$mutableblockpos, config)) {
@@ -134,9 +133,9 @@ public class DAHugeMushroomFeature extends Feature<DAHugeMushroomFeatureConfigur
 
 
     /**
-     * [Modified] {@link net.minecraft.world.level.levelgen.feature.HugeRedMushroomFeature#makeCap(LevelAccessor, RandomSource, BlockPos, int, BlockPos.MutableBlockPos, HugeMushroomFeatureConfiguration)}
+     * [Modified] {@link net.minecraft.world.level.levelgen.feature.HugeRedMushroomFeature#makeCap(LevelAccessor, RandomSource, BlockPos, int, BlockPos.MutableBlockPos, net.minecraft.world.level.levelgen.feature.configurations.HugeMushroomFeatureConfiguration)}
      */
-    protected void makeCap(LevelAccessor level, RandomSource random, BlockPos pos, int height, BlockPos.MutableBlockPos mutablePos, DAHugeMushroomFeatureConfiguration config) {
+    protected void makeCap(LevelAccessor level, RandomSource random, BlockPos pos, int height, BlockPos.MutableBlockPos mutablePos, HugeMushroomFeatureConfiguration config) {
         int a = config.trunkRadius % 2 == 0 ? -1 : 0;
         for(int y = height - 3; y <= height; ++y) {
             int j = y < height ? config.foliageRadius : config.foliageRadius -1;
@@ -182,9 +181,9 @@ public class DAHugeMushroomFeature extends Feature<DAHugeMushroomFeatureConfigur
     }
 
     /**
-     * [Modified] {@link net.minecraft.world.level.levelgen.feature.HugeRedMushroomFeature#placeTrunk(LevelAccessor, RandomSource, BlockPos, HugeMushroomFeatureConfiguration, int, BlockPos.MutableBlockPos)}
+     * [Modified] {@link net.minecraft.world.level.levelgen.feature.HugeRedMushroomFeature#placeTrunk(LevelAccessor, RandomSource, BlockPos, net.minecraft.world.level.levelgen.feature.configurations.HugeMushroomFeatureConfiguration, int, BlockPos.MutableBlockPos)}
      */
-    protected List<BlockPos> placeTrunk(LevelAccessor pLevel, RandomSource pRandom, BlockPos pPos, DAHugeMushroomFeatureConfiguration pConfig, int pMaxHeight, int radius, BlockPos.MutableBlockPos pMutablePos) {
+    protected List<BlockPos> placeTrunk(LevelAccessor pLevel, RandomSource pRandom, BlockPos pPos, HugeMushroomFeatureConfiguration pConfig, int pMaxHeight, int radius, BlockPos.MutableBlockPos pMutablePos) {
         List<BlockPos> pos = new ArrayList<>();
         for(int iii = 0; iii < radius; ++iii) {
             for (int ii = 0; ii < radius; ++ii) {
@@ -200,7 +199,7 @@ public class DAHugeMushroomFeature extends Feature<DAHugeMushroomFeatureConfigur
         return pos;
     }
 
-    protected boolean isValidPosition(LevelAccessor pLevel, BlockPos pPos, int pMaxHeight, BlockPos.MutableBlockPos pMutablePos, DAHugeMushroomFeatureConfiguration pConfig) {
+    protected boolean isValidPosition(LevelAccessor pLevel, BlockPos pPos, int pMaxHeight, BlockPos.MutableBlockPos pMutablePos, HugeMushroomFeatureConfiguration pConfig) {
         int i = pPos.getY();
         if (i >= pLevel.getMinBuildHeight() + 1 && i + pMaxHeight + 1 < pLevel.getMaxBuildHeight()) {
             BlockState blockstate = pLevel.getBlockState(pPos.below());

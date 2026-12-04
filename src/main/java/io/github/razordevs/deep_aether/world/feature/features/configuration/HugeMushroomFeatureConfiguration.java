@@ -5,8 +5,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
-public class DAHugeMushroomFeatureConfiguration implements FeatureConfiguration {
-    public static final Codec<DAHugeMushroomFeatureConfiguration> CODEC = RecordCodecBuilder.create((configuration)
+public class HugeMushroomFeatureConfiguration implements FeatureConfiguration {
+    public static final Codec<HugeMushroomFeatureConfiguration> CODEC = RecordCodecBuilder.create((configuration)
             -> configuration.group(
                     BlockStateProvider.CODEC.fieldOf("cap_provider").forGetter((featureConfiguration) -> featureConfiguration.capProvider),
                     BlockStateProvider.CODEC.fieldOf("stem_provider").forGetter((featureConfiguration) -> featureConfiguration.stemProvider),
@@ -16,7 +16,7 @@ public class DAHugeMushroomFeatureConfiguration implements FeatureConfiguration 
                     Codec.INT.fieldOf("random_height").orElse(7).forGetter((featureConfiguration) -> featureConfiguration.randomHeight),
                     Codec.INT.fieldOf("trunk_radius").orElse(1).forGetter((featureConfiguration) -> featureConfiguration.trunkRadius))
 
-            .apply(configuration, DAHugeMushroomFeatureConfiguration::new));
+            .apply(configuration, HugeMushroomFeatureConfiguration::new));
     public final BlockStateProvider capProvider;
     public final BlockStateProvider stemProvider;
     public final BlockStateProvider rootsProvider;
@@ -25,7 +25,7 @@ public class DAHugeMushroomFeatureConfiguration implements FeatureConfiguration 
     public final int randomHeight;
     public final int trunkRadius;
 
-    public DAHugeMushroomFeatureConfiguration(BlockStateProvider cap, BlockStateProvider stem, BlockStateProvider rootsProvider, int radius, int baseHeight, int randomHeight, int trunkRadius) {
+    public HugeMushroomFeatureConfiguration(BlockStateProvider cap, BlockStateProvider stem, BlockStateProvider rootsProvider, int radius, int baseHeight, int randomHeight, int trunkRadius) {
         this.capProvider = cap;
         this.stemProvider = stem;
         this.rootsProvider = rootsProvider;

@@ -65,8 +65,8 @@ public class DAPlacedFeatures {
     public static final ResourceKey<PlacedFeature> AETHER_MOSS_PATCHES = createKey("aether_moss");
     public static final ResourceKey<PlacedFeature> GOLDEN_GRASS_PATCH = createKey("golden_grass_patch");
     public static final ResourceKey<PlacedFeature> GOLDEN_VINES_PATCH = createKey("golden_vines_patch");
-    public static final ResourceKey<PlacedFeature>  GOLDEN_GRASS_BONEMEAL = createKey("golden_grass_bonemeal");
-    public static final ResourceKey<PlacedFeature>  VIRULENT_QUICKSAND_PATCH = createKey("virulent_quicksand_patch");
+    public static final ResourceKey<PlacedFeature> GOLDEN_GRASS_BONEMEAL = createKey("golden_grass_bonemeal");
+    public static final ResourceKey<PlacedFeature> VIRULENT_QUICKSAND_PATCH = createKey("virulent_quicksand_patch");
     public static final ResourceKey<PlacedFeature> GOLDEN_GROVE_TREES = createKey("golden_grove_trees");
     public static final ResourceKey<PlacedFeature> STERLING_AERCLOUD_PLACEMENT = createKey("sterling_aercloud");
     public static final ResourceKey<PlacedFeature> AETHER_COARSE_DIRT_PATCH = createKey("aether_coarse_dirt_patch");
@@ -80,6 +80,7 @@ public class DAPlacedFeatures {
     public static final ResourceKey<PlacedFeature> TOTEM = createKey("totem");
     public static final ResourceKey<PlacedFeature> HOLYSTONE_COLUMN = createKey("holystone_column");
     public static final ResourceKey<PlacedFeature> HOLYSTONE_SPIKE = createKey("holystone_spike");
+    public static final ResourceKey<PlacedFeature> LAKE_OASIS = createKey("lake_oasis");
 
     public static final ResourceKey<PlacedFeature> LUMINESCENT_SKYROOT_FOREST_TREES = createKey("luminescent_skyroot_forest_trees");
     public static final ResourceKey<PlacedFeature> LUMINESCENT_SKYROOT_FOREST_VEGETATION = createKey("luminescent_skyroot_forest_vegetation");
@@ -268,6 +269,12 @@ public class DAPlacedFeatures {
                 RarityFilter.onAverageOnceEvery(10),
                 InSquarePlacement.spread(),
                 HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE),
+                BiomeFilter.biome());
+
+        register(context, LAKE_OASIS, configuredFeatures.getOrThrow(DAConfiguredFeatures.LAKE_OASIS),
+                RarityFilter.onAverageOnceEvery(20),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome());
 
         register(context, PATCH_SQUASH, configuredFeatures.getOrThrow(DAConfiguredFeatures.PATCH_SQUASH),
