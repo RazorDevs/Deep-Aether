@@ -272,7 +272,7 @@ public class DAPlacedFeatures {
                 BiomeFilter.biome());
 
         register(context, LAKE_OASIS, configuredFeatures.getOrThrow(DAConfiguredFeatures.LAKE_OASIS),
-                RarityFilter.onAverageOnceEvery(20),
+                RarityFilter.onAverageOnceEvery(500),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome());

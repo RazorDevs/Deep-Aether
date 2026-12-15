@@ -20,7 +20,10 @@ import net.minecraft.world.level.levelgen.synth.SimplexNoise;
  *     </a>
  */
 public class LakeOasisFeature extends Feature<NoneFeatureConfiguration> {
-    private static final int Y_THRESHOLD = 30;
+    //TODO: Make a FeatureConfiguration for blocks and more customization
+    private static final int Y_THRESHOLD = 20;
+    private static final int GRAVITITE_PROBABILITY = 500; // 1 in N
+    private static final double ISLAND_EDGE_SMOOTHNESS = .15;
 
     public LakeOasisFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
@@ -85,8 +88,9 @@ public class LakeOasisFeature extends Feature<NoneFeatureConfiguration> {
     private void generateLake(LevelAccessor world, BlockPos topCenter, int rx, int ry, int rz, SimplexNoise noise) {
         for (int x = -rx + 4; x <= rx - 4; x++) {
             for (int z = -rz + 4; z <= rz - 4; z++) {
-                double sampleX = x + noise.getValue(x * .12, z * .12);
-                double sampleZ = z + noise.getValue(x * .12, z * .12);
+                var noiseValue = noise.getValue(x * ISLAND_EDGE_SMOOTHNESS, z * ISLAND_EDGE_SMOOTHNESS);
+                double sampleX = x + noiseValue;
+                double sampleZ = z + noiseValue;
 
                 double proj = (sampleX * sampleX) / (double) ((rx - 4) * (rx - 4)) + (sampleZ * sampleZ) / (double) ((rz - 4) * (rz - 4));                if (proj > 1.0)
                     continue;
@@ -133,7 +137,7 @@ public class LakeOasisFeature extends Feature<NoneFeatureConfiguration> {
                     } else if (dy >= -2) {
                         state = AetherBlocks.AETHER_DIRT.get().defaultBlockState();
                     } else {
-                        if (world.getRandom().nextInt(200) == 0)
+                        if (world.getRandom().nextInt(GRAVITITE_PROBABILITY) == 0)
                             state = AetherBlocks.GRAVITITE_ORE.get().defaultBlockState();
                         else
                             state = AetherBlocks.HOLYSTONE.get().defaultBlockState();
