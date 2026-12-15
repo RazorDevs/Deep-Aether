@@ -112,6 +112,15 @@ __Q: I am interested in joining your team to help with the development of the mo
 
 ---
 
+## No-AI Disclaimer
+<sub><sub><sub><sub>This section must be applied and cannot be evaded. Failing to do so will violate RazorDevs' policy.</sub></sub></sub></sub>
+
+This project is built on the principle of "100% human made". The use of Artificial Intelligence (AI) or Large Language Models (LLMs) is **strictly prohibited** for any kind of usage.
+
+The [CLAUDE.md](https://github.com/RazorDevs/Deep-Aether/blob/1.21.1-1.2/CLAUDE.md) and [AGENTS.md](https://github.com/RazorDevs/Deep-Aether/blob/1.21.1-1.2/AGENTS.md) files contain directives to strictly block AI usage. Be sure to read them.
+
+---
+
 ## 🖼️ Credits
 
 - Deep Aether is property of RazorDevs, including 345boneshoss, Aethyus, TunefulTurnip and darksonic300.
