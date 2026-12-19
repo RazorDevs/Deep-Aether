@@ -16,6 +16,7 @@ public final class DATreeGrower {
             Optional.empty(),
             Optional.empty()
     );
+
     public static final TreeGrower ROSEROOT = new TreeGrower(
             "roseroot",
             0.25F,
@@ -26,6 +27,7 @@ public final class DATreeGrower {
             Optional.empty(),
             Optional.empty()
     );
+
     public static final TreeGrower CONBERRY = new TreeGrower(
             "conberry",
             Optional.empty(),
@@ -35,17 +37,23 @@ public final class DATreeGrower {
     public static final TreeGrower YAGROOT = new TreeGrower(
             "yagroot",
             Optional.empty(),
-            Optional.of(DAConfiguredFeatures.YAGROOT_TREE_CONFIGURATION),
+            Optional.of(DAConfiguredFeatures.YAGROOT_TREE),
             Optional.empty());
 
     public static final TreeGrower CRUDEROOT = new TreeGrower(
             "cruderoot",
             Optional.empty(),
-            Optional.of(DAConfiguredFeatures.CRUDEROOT_TREE_CONFIGURATION),
+            Optional.of(DAConfiguredFeatures.CRUDEROOT_TREE),
             Optional.empty());
 
     public static final TreeGrower SUNROOT = new TreeGrower(
             "sunroot",
+            Optional.empty(),
+            Optional.of(DAConfiguredFeatures.SUNROOT_TREE),
+            Optional.empty());
+
+    public static final TreeGrower EVERTEAL = new TreeGrower(
+            "everteal",
             Optional.empty(),
             Optional.of(DAConfiguredFeatures.SUNROOT_TREE),
             Optional.empty());

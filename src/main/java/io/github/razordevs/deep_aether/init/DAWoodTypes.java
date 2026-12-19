@@ -15,4 +15,6 @@ public class DAWoodTypes {
     public static final WoodType CONBERRY = new WoodType(DeepAether.MODID + ":conberry", CONBERRY_BLOCK_SET);
     public static final BlockSetType SUNROOT_BLOCK_SET = new BlockSetType(DeepAether.MODID + ":sunroot");
     public static final WoodType SUNROOT = new WoodType(DeepAether.MODID + ":sunroot", SUNROOT_BLOCK_SET);
+    public static final BlockSetType EVERTEAL_BLOCK_SET = new BlockSetType(DeepAether.MODID + ":everteal");
+    public static final WoodType EVERTEAL = new WoodType(DeepAether.MODID + ":everteal", EVERTEAL_BLOCK_SET);
 }

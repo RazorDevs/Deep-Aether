@@ -1,5 +1,6 @@
 package io.github.razordevs.deep_aether.block.natural;
 
+import com.aetherteam.aether.block.natural.AetherLogBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -19,7 +20,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nonnull;
 
-public class EmptyLog extends DALogBlock implements SimpleWaterloggedBlock {
+public class EmptyLog extends AetherLogBlock implements SimpleWaterloggedBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     public EmptyLog(Properties properties) {

@@ -8,6 +8,7 @@ import com.aetherteam.aether.block.dungeon.TreasureDoorwayBlock;
 import com.aetherteam.aether.block.natural.AercloudBlock;
 import com.aetherteam.aether.block.natural.AetherDoubleDropBlock;
 import com.aetherteam.aether.block.natural.AetherDoubleDropsLeaves;
+import com.aetherteam.aether.block.natural.AetherLogBlock;
 import com.aetherteam.aether.effect.AetherEffects;
 import com.aetherteam.aether.mixin.mixins.common.accessor.FireBlockAccessor;
 import io.github.razordevs.deep_aether.DeepAether;
@@ -78,11 +79,11 @@ public class DABlocks {
 	public static final DeferredBlock<Block> TALL_FEATHER_GRASS = registerBlock("tall_feather_grass", ()-> new DoublePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS)));
 
 	// WOOD
-	public static final DeferredBlock<Block> ROSEROOT_WOOD = registerBlock("roseroot_wood", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
-	public static final DeferredBlock<Block> ROSEROOT_LOG = registerBlock("roseroot_log", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
+	public static final DeferredBlock<Block> ROSEROOT_WOOD = registerBlock("roseroot_wood", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
+	public static final DeferredBlock<Block> ROSEROOT_LOG = registerBlock("roseroot_log", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
 	public static final DeferredBlock<Block> ROTTEN_ROSEROOT_LOG = registerBlock("rotten_roseroot_log", () -> new EmptyLog(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
-	public static final DeferredBlock<Block> STRIPPED_ROSEROOT_WOOD = registerBlock("stripped_roseroot_wood", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
-	public static final DeferredBlock<Block> STRIPPED_ROSEROOT_LOG = registerBlock("stripped_roseroot_log", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
+	public static final DeferredBlock<Block> STRIPPED_ROSEROOT_WOOD = registerBlock("stripped_roseroot_wood", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
+	public static final DeferredBlock<Block> STRIPPED_ROSEROOT_LOG = registerBlock("stripped_roseroot_log", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
 	public static final DeferredBlock<Block> ROSEROOT_PLANKS = registerBlock(300, "roseroot_planks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)));
 	public static final DeferredBlock<Block> ROSEROOT_STAIRS = registerBlock("roseroot_stairs", () -> new StairBlock(DABlocks.ROSEROOT_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD)));
 	public static final DeferredBlock<SlabBlock> ROSEROOT_SLAB = registerBlock("roseroot_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB)));
@@ -109,10 +110,10 @@ public class DABlocks {
 	public static final DeferredBlock<Block> LIGHTCAP_MUSHROOM_BLOCK = registerBlock("lightcap_mushroom_block", () -> new HugeMushroomBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).instrument(NoteBlockInstrument.BASS).strength(0.2F).sound(SoundType.WOOD).ignitedByLava()));
 
 	//YAGROOT
-	public static final DeferredBlock<Block> YAGROOT_WOOD = registerBlock("yagroot_wood", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
-	public static final DeferredBlock<Block> YAGROOT_LOG = registerBlock("yagroot_log", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
-	public static final DeferredBlock<Block> STRIPPED_YAGROOT_WOOD = registerBlock("stripped_yagroot_wood", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
-	public static final DeferredBlock<Block> STRIPPED_YAGROOT_LOG = registerBlock("stripped_yagroot_log", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
+	public static final DeferredBlock<Block> YAGROOT_WOOD = registerBlock("yagroot_wood", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
+	public static final DeferredBlock<Block> YAGROOT_LOG = registerBlock("yagroot_log", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
+	public static final DeferredBlock<Block> STRIPPED_YAGROOT_WOOD = registerBlock("stripped_yagroot_wood", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
+	public static final DeferredBlock<Block> STRIPPED_YAGROOT_LOG = registerBlock("stripped_yagroot_log", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
 	public static final DeferredBlock<Block> YAGROOT_PLANKS = registerBlock(300, "yagroot_planks", () -> new Block(BlockBehaviour.Properties.of().sound(SoundType.WOOD).strength(2f, 3f).instrument(NoteBlockInstrument.BASS).ignitedByLava()));
 	public static final DeferredBlock<Block> YAGROOT_STAIRS = registerBlock("yagroot_stairs", () -> new StairBlock(DABlocks.YAGROOT_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD)));
 	public static final DeferredBlock<Block> YAGROOT_SLAB = registerBlock("yagroot_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB)));
@@ -137,10 +138,10 @@ public class DABlocks {
 			BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN), DAWoodTypes.YAGROOT));
 
 	//CRUDEROOT
-	public static final DeferredBlock<Block> CRUDEROOT_WOOD = registerBlock("cruderoot_wood", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
-	public static final DeferredBlock<Block> CRUDEROOT_LOG = registerBlock("cruderoot_log", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
-	public static final DeferredBlock<Block> STRIPPED_CRUDEROOT_WOOD = registerBlock("stripped_cruderoot_wood", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
-	public static final DeferredBlock<Block> STRIPPED_CRUDEROOT_LOG = registerBlock("stripped_cruderoot_log", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
+	public static final DeferredBlock<Block> CRUDEROOT_WOOD = registerBlock("cruderoot_wood", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
+	public static final DeferredBlock<Block> CRUDEROOT_LOG = registerBlock("cruderoot_log", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
+	public static final DeferredBlock<Block> STRIPPED_CRUDEROOT_WOOD = registerBlock("stripped_cruderoot_wood", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
+	public static final DeferredBlock<Block> STRIPPED_CRUDEROOT_LOG = registerBlock("stripped_cruderoot_log", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
 	public static final DeferredBlock<Block> CRUDEROOT_PLANKS = registerBlock(300, "cruderoot_planks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)));
 	public static final DeferredBlock<Block> CRUDEROOT_STAIRS = registerBlock("cruderoot_stairs", () -> new StairBlock(DABlocks.CRUDEROOT_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD)));
 	public static final DeferredBlock<Block> CRUDEROOT_SLAB = registerBlock("cruderoot_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB)));
@@ -160,10 +161,10 @@ public class DABlocks {
 			BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN), DAWoodTypes.CRUDEROOT));
 
 	//CONBERRY
-	public static final DeferredBlock<Block> CONBERRY_WOOD = registerBlock("conberry_wood", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
-	public static final DeferredBlock<Block> CONBERRY_LOG = registerBlock("conberry_log", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
-	public static final DeferredBlock<Block> STRIPPED_CONBERRY_WOOD = registerBlock("stripped_conberry_wood", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
-	public static final DeferredBlock<Block> STRIPPED_CONBERRY_LOG = registerBlock("stripped_conberry_log", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
+	public static final DeferredBlock<Block> CONBERRY_WOOD = registerBlock("conberry_wood", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
+	public static final DeferredBlock<Block> CONBERRY_LOG = registerBlock("conberry_log", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
+	public static final DeferredBlock<Block> STRIPPED_CONBERRY_WOOD = registerBlock("stripped_conberry_wood", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
+	public static final DeferredBlock<Block> STRIPPED_CONBERRY_LOG = registerBlock("stripped_conberry_log", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
 	public static final DeferredBlock<Block> CONBERRY_PLANKS = registerBlock( 300,"conberry_planks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)));
 	public static final DeferredBlock<Block> CONBERRY_STAIRS = registerBlock("conberry_stairs", () -> new StairBlock(DABlocks.CONBERRY_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD)));
 	public static final DeferredBlock<Block> CONBERRY_SLAB = registerBlock("conberry_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB)));
@@ -184,10 +185,10 @@ public class DABlocks {
 			BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN), DAWoodTypes.CONBERRY));
 
 	//SUNROOT
-	public static final DeferredBlock<Block> SUNROOT_WOOD = registerBlock("sunroot_wood", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
-	public static final DeferredBlock<Block> SUNROOT_LOG = registerBlock("sunroot_log", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
-	public static final DeferredBlock<Block> STRIPPED_SUNROOT_WOOD = registerBlock("stripped_sunroot_wood", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
-	public static final DeferredBlock<Block> STRIPPED_SUNROOT_LOG = registerBlock("stripped_sunroot_log", () -> new DALogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
+	public static final DeferredBlock<Block> SUNROOT_WOOD = registerBlock("sunroot_wood", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
+	public static final DeferredBlock<Block> SUNROOT_LOG = registerBlock("sunroot_log", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
+	public static final DeferredBlock<Block> STRIPPED_SUNROOT_WOOD = registerBlock("stripped_sunroot_wood", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
+	public static final DeferredBlock<Block> STRIPPED_SUNROOT_LOG = registerBlock("stripped_sunroot_log", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
 	public static final DeferredBlock<Block> SUNROOT_PLANKS = registerBlock( 300,"sunroot_planks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)));
 	public static final DeferredBlock<Block> SUNROOT_STAIRS = registerBlock("sunroot_stairs", () -> new StairBlock(DABlocks.SUNROOT_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD)));
 	public static final DeferredBlock<Block> SUNROOT_SLAB = registerBlock("sunroot_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB)));
@@ -206,6 +207,30 @@ public class DABlocks {
 			BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN), DAWoodTypes.SUNROOT));
 	public static final DeferredBlock<Block> SUNROOT_WALL_HANGING_SIGN = BLOCKS.register("sunroot_wall_hanging_sign", () -> new DAWallHangingSignBlock(
 			BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN), DAWoodTypes.SUNROOT));
+
+    //EVERTEAL
+    public static final DeferredBlock<Block> EVERTEAL_WOOD = registerBlock("everteal_wood", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
+    public static final DeferredBlock<Block> EVERTEAL_LOG = registerBlock("everteal_log", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
+    public static final DeferredBlock<Block> STRIPPED_EVERTEAL_WOOD = registerBlock("stripped_everteal_wood", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
+    public static final DeferredBlock<Block> STRIPPED_EVERTEAL_LOG = registerBlock("stripped_everteal_log", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
+    public static final DeferredBlock<Block> EVERTEAL_PLANKS = registerBlock( 300,"everteal_planks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)));
+    public static final DeferredBlock<Block> EVERTEAL_STAIRS = registerBlock("everteal_stairs", () -> new StairBlock(DABlocks.EVERTEAL_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD)));
+    public static final DeferredBlock<Block> EVERTEAL_SLAB = registerBlock("everteal_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB)));
+    public static final DeferredBlock<Block> EVERTEAL_FENCE = registerBlock("everteal_fence", () -> new FenceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE)));
+    public static final DeferredBlock<Block> EVERTEAL_FENCE_GATE = registerBlock("everteal_fence_gate", () -> new FenceGateBlock(DAWoodTypes.EVERTEAL, Block.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE)));
+    public static final DeferredBlock<Block> EVERTEAL_PRESSURE_PLATE = registerBlock("everteal_pressure_plate", () -> new PressurePlateBlock(DAWoodTypes.EVERTEAL_BLOCK_SET, Block.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE)));
+    public static final DeferredBlock<Block> EVERTEAL_BUTTON = registerBlock("everteal_button", () -> new ButtonBlock(DAWoodTypes.EVERTEAL_BLOCK_SET, 30, Block.Properties.ofFullCopy(Blocks.OAK_BUTTON)));
+    public static final DeferredBlock<Block> EVERTEAL_DOOR = registerBlock("everteal_door", () ->  new DoorBlock(DAWoodTypes.EVERTEAL_BLOCK_SET, Block.Properties.ofFullCopy(Blocks.OAK_DOOR)));
+    public static final DeferredBlock<Block> EVERTEAL_TRAPDOOR = registerBlock("everteal_trapdoor", () -> new TrapDoorBlock(DAWoodTypes.EVERTEAL_BLOCK_SET, Block.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR)));
+    public static final DeferredBlock<Block> EVERTEAL_LEAVES = registerBlock("everteal_leaves", () -> new AetherDoubleDropsLeaves(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
+    public static final DeferredBlock<Block> EVERTEAL_SAPLING = registerBlock("everteal_sapling", () -> new SaplingBlock(DATreeGrower.EVERTEAL, BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_PROPAGULE)));
+    public static final DeferredBlock<Block> EVERTEAL_WALL_SIGN = BLOCKS.register("everteal_wall_sign", () -> new DAWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN), DAWoodTypes.EVERTEAL));
+    public static final DeferredBlock<Block> EVERTEAL_SIGN = BLOCKS.register("everteal_sign", () -> new DASignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN), DAWoodTypes.EVERTEAL));
+
+    public static final DeferredBlock<CeilingHangingSignBlock> EVERTEAL_HANGING_SIGN = BLOCKS.register("everteal_hanging_sign", () -> new DACeilingHangingSignBlock(
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN), DAWoodTypes.EVERTEAL));
+    public static final DeferredBlock<Block> EVERTEAL_WALL_HANGING_SIGN = BLOCKS.register("everteal_wall_hanging_sign", () -> new DAWallHangingSignBlock(
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN), DAWoodTypes.EVERTEAL));
 
 	// ORES
 	public static final DeferredBlock<Block> SKYJADE_ORE = registerBlock("skyjade_ore", () -> new Block(BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(3.0F, 3.0F)));
@@ -303,7 +328,9 @@ public class DABlocks {
 	public static final DeferredBlock<Block> GOLDEN_VINES = BLOCKS.register("golden_vines", () -> new GoldenVinesBlock(BlockBehaviour.Properties.of().randomTicks().noCollission().lightLevel(GoldenVines.emission(1)).instabreak().sound(SoundType.CAVE_VINES)));
 	public static final DeferredBlock<Block> GOLDEN_VINES_PLANT = BLOCKS.register("golden_vines_plant", () -> new GoldenVinesPlantBlock(BlockBehaviour.Properties.of().noCollission().lightLevel(GoldenVines.emission(1)).instabreak().sound(SoundType.CAVE_VINES)));
 	public static final DeferredBlock<Block> SUNROOT_HANGER = registerBlock("sunroot_hanger", () -> new SunrootHangerBlock(BlockBehaviour.Properties.of().noCollission().instabreak().sound(SoundType.CAVE_VINES)));
-	public static final DeferredBlock<Block> GLOWING_SPORES = BLOCKS.register("glowing_spores", () -> new PinkPetalsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().sound(SoundType.PINK_PETALS).pushReaction(PushReaction.DESTROY).lightLevel(s -> 7)));
+	public static final DeferredBlock<Block> EVERTEAL_BRANCH_SMALL = registerBlock("everteal_branch_small", () -> new EvertealBranchBlock(BlockBehaviour.Properties.of().noCollission().instabreak().sound(SoundType.WOOD)));
+    public static final DeferredBlock<Block> EVERTEAL_BRANCH_LARGE = registerBlock("everteal_branch_large", () -> new EvertealBranchBlock(BlockBehaviour.Properties.of().noCollission().instabreak().sound(SoundType.WOOD)));
+    public static final DeferredBlock<Block> GLOWING_SPORES = BLOCKS.register("glowing_spores", () -> new PinkPetalsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().sound(SoundType.PINK_PETALS).pushReaction(PushReaction.DESTROY).lightLevel(s -> 7)));
 
 
 	public static final DeferredBlock<Block> CARVED_BLUE_SQUASH = registerBlock("carved_blue_squash", () -> new CarvedSquashBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).instrument(NoteBlockInstrument.DIDGERIDOO).strength(1.0F).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY)));
@@ -411,6 +438,7 @@ public class DABlocks {
 	public static final DeferredBlock<FlowerPotBlock> POTTED_CRUDEROOT_SAPLING = BLOCKS.register("potted_cruderoot_sapling", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, CRUDEROOT_SAPLING, Block.Properties.ofFullCopy(Blocks.FLOWER_POT)));
 	public static final DeferredBlock<FlowerPotBlock> POTTED_CONBERRY_SAPLING = BLOCKS.register("potted_conberry_sapling", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, CONBERRY_SAPLING, Block.Properties.ofFullCopy(Blocks.FLOWER_POT)));
 	public static final DeferredBlock<FlowerPotBlock> POTTED_SUNROOT_SAPLING = BLOCKS.register("potted_sunroot_sapling", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, SUNROOT_SAPLING, Block.Properties.ofFullCopy(Blocks.FLOWER_POT)));
+    public static final DeferredBlock<FlowerPotBlock> POTTED_EVERTEAL_SAPLING = BLOCKS.register("potted_everteal_sapling", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, EVERTEAL_SAPLING, Block.Properties.ofFullCopy(Blocks.FLOWER_POT)));
 
 	//REDUX COMPATIBILITY
 
@@ -446,6 +474,8 @@ public class DABlocks {
 	public static final DeferredBlock<WallBlock> STRIPPED_CONBERRY_LOG_WALL = registerAetherGenesisBlock("stripped_conberry_log_wall", () -> new DAWallBlock(Block.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).ignitedByLava().strength(2.0F).sound(SoundType.WOOD)));
 	public static final DeferredBlock<WallBlock> SUNROOT_LOG_WALL = registerAetherGenesisBlock("sunroot_log_wall", () -> new DAWallBlock(Block.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).ignitedByLava().strength(2.0F).sound(SoundType.WOOD)));
 	public static final DeferredBlock<WallBlock> STRIPPED_SUNROOT_LOG_WALL = registerAetherGenesisBlock("stripped_sunroot_log_wall", () -> new DAWallBlock(Block.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).ignitedByLava().strength(2.0F).sound(SoundType.WOOD)));
+    public static final DeferredBlock<WallBlock> EVERTEAL_LOG_WALL = registerAetherGenesisBlock("everteal_log_wall", () -> new DAWallBlock(Block.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).ignitedByLava().strength(2.0F).sound(SoundType.WOOD)));
+    public static final DeferredBlock<WallBlock> STRIPPED_EVERTEAL_LOG_WALL = registerAetherGenesisBlock("stripped_everteal_log_wall", () -> new DAWallBlock(Block.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).ignitedByLava().strength(2.0F).sound(SoundType.WOOD)));
 
     public static final DeferredBlock<Block> ROSEROOT_WOOD_WALL = registerAetherGenesisBlock( "roseroot_wall", () ->  new DAWallBlock(Block.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).ignitedByLava().strength(2.0F).sound(SoundType.WOOD)));
     public static final DeferredBlock<Block> STRIPPED_ROSEROOT_WOOD_WALL =  registerAetherGenesisBlock( "stripped_roseroot_wall", () -> new DAWallBlock(Block.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).ignitedByLava().strength(2.0F).sound(SoundType.WOOD)));
@@ -457,6 +487,8 @@ public class DABlocks {
     public static final DeferredBlock<Block> STRIPPED_CONBERRY_WOOD_WALL =  registerAetherGenesisBlock("stripped_conberry_wall", () -> new DAWallBlock(Block.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).ignitedByLava().strength(2.0F).sound(SoundType.WOOD)));
     public static final DeferredBlock<Block> SUNROOT_WOOD_WALL =  registerAetherGenesisBlock("sunroot_wall", () ->  new DAWallBlock(Block.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).ignitedByLava().strength(2.0F).sound(SoundType.WOOD)));
     public static final DeferredBlock<Block> STRIPPED_SUNROOT_WOOD_WALL =  registerAetherGenesisBlock("stripped_sunroot_wall", () -> new DAWallBlock(Block.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).ignitedByLava().strength(2.0F).sound(SoundType.WOOD)));
+    public static final DeferredBlock<Block> EVERTEAL_WOOD_WALL =  registerAetherGenesisBlock("everteal_wall", () ->  new DAWallBlock(Block.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).ignitedByLava().strength(2.0F).sound(SoundType.WOOD)));
+    public static final DeferredBlock<Block> STRIPPED_EVERTEAL_WOOD_WALL =  registerAetherGenesisBlock("stripped_everteal_wall", () -> new DAWallBlock(Block.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).ignitedByLava().strength(2.0F).sound(SoundType.WOOD)));
 
     //TREASURE REFORGING COMPATIBILITY
 
@@ -513,6 +545,7 @@ public class DABlocks {
 		pot.addPlant(DABlocks.CRUDEROOT_SAPLING.getId(), DABlocks.POTTED_CRUDEROOT_SAPLING);
 		pot.addPlant(DABlocks.CONBERRY_SAPLING.getId(), DABlocks.POTTED_CONBERRY_SAPLING);
 		pot.addPlant(DABlocks.SUNROOT_SAPLING.getId(), DABlocks.POTTED_SUNROOT_SAPLING);
+        pot.addPlant(DABlocks.EVERTEAL_SAPLING.getId(), DABlocks.POTTED_EVERTEAL_SAPLING);
 
 	}
 
@@ -584,6 +617,7 @@ public class DABlocks {
 		WoodType.register(DAWoodTypes.YAGROOT);
 		WoodType.register(DAWoodTypes.CONBERRY);
 		WoodType.register(DAWoodTypes.SUNROOT);
+        WoodType.register(DAWoodTypes.EVERTEAL);
 	}
 
 	public static void registerFlammability() {
@@ -596,7 +630,7 @@ public class DABlocks {
 		fireBlockAccessor.callSetFlammable(DABlocks.CRUDEROOT_LEAVES.get(), 30, 60);
 		fireBlockAccessor.callSetFlammable(DABlocks.CONBERRY_LEAVES.get(), 30, 60);
 		fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_LEAVES.get(), 30, 60);
-
+        fireBlockAccessor.callSetFlammable(DABlocks.EVERTEAL_LEAVES.get(), 30, 60);
 		fireBlockAccessor.callSetFlammable(DABlocks.ROSEROOT_LOG.get(), 5, 5);
 		fireBlockAccessor.callSetFlammable(DABlocks.ROTTEN_ROSEROOT_LOG.get(), 5, 5);
 		fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_ROSEROOT_LOG.get(), 5, 5);
@@ -606,14 +640,17 @@ public class DABlocks {
 		fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_YAGROOT_LOG.get(), 5, 5);
 		fireBlockAccessor.callSetFlammable(DABlocks.CONBERRY_LOG.get(), 5, 5);
 		fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_CONBERRY_LOG.get(), 5, 5);
-		fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_LOG.get(), 5, 5);
-		fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_SUNROOT_LOG.get(), 5, 5);
+        fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_LOG.get(), 5, 5);
+        fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_SUNROOT_LOG.get(), 5, 5);
+        fireBlockAccessor.callSetFlammable(DABlocks.EVERTEAL_LOG.get(), 5, 5);
+        fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_EVERTEAL_LOG.get(), 5, 5);
 
-		fireBlockAccessor.callSetFlammable(DABlocks.ROSEROOT_WOOD.get(), 5, 5);
+        fireBlockAccessor.callSetFlammable(DABlocks.ROSEROOT_WOOD.get(), 5, 5);
 		fireBlockAccessor.callSetFlammable(DABlocks.CRUDEROOT_WOOD.get(), 5, 5);
 		fireBlockAccessor.callSetFlammable(DABlocks.YAGROOT_WOOD.get(), 5, 5);
 		fireBlockAccessor.callSetFlammable(DABlocks.CONBERRY_WOOD.get(), 5, 5);
 		fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_WOOD.get(), 5, 5);
+        fireBlockAccessor.callSetFlammable(DABlocks.EVERTEAL_WOOD.get(), 5, 5);
 
 
 		fireBlockAccessor.callSetFlammable(DABlocks.ROSEROOT_PLANKS.get(), 5, 20);
@@ -621,6 +658,7 @@ public class DABlocks {
 		fireBlockAccessor.callSetFlammable(DABlocks.YAGROOT_PLANKS.get(), 5, 20);
 		fireBlockAccessor.callSetFlammable(DABlocks.CONBERRY_PLANKS.get(), 5, 20);
 		fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_PLANKS.get(), 5, 20);
+        fireBlockAccessor.callSetFlammable(DABlocks.EVERTEAL_PLANKS.get(), 5, 20);
 
 		fireBlockAccessor.callSetFlammable(DABlocks.AERLAVENDER.get(), 60, 100);
 		fireBlockAccessor.callSetFlammable(DABlocks.TALL_AERLAVENDER.get(), 60, 100);
@@ -660,12 +698,16 @@ public class DABlocks {
 		fireBlockAccessor.callSetFlammable(DABlocks.CONBERRY_STAIRS.get(), 5, 20);
 		fireBlockAccessor.callSetFlammable(DABlocks.CONBERRY_SLAB.get(), 5, 20);
 
-		fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_FENCE_GATE.get(), 5, 20);
-		fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_FENCE.get(), 5, 20);
-		fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_STAIRS.get(), 5, 20);
-		fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_SLAB.get(), 5, 20);
+        fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_FENCE_GATE.get(), 5, 20);
+        fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_FENCE.get(), 5, 20);
+        fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_STAIRS.get(), 5, 20);
+        fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_SLAB.get(), 5, 20);
+        fireBlockAccessor.callSetFlammable(DABlocks.EVERTEAL_FENCE_GATE.get(), 5, 20);
+        fireBlockAccessor.callSetFlammable(DABlocks.EVERTEAL_FENCE.get(), 5, 20);
+        fireBlockAccessor.callSetFlammable(DABlocks.EVERTEAL_STAIRS.get(), 5, 20);
+        fireBlockAccessor.callSetFlammable(DABlocks.EVERTEAL_SLAB.get(), 5, 20);
 
-		fireBlockAccessor.callSetFlammable(DABlocks.CRUDEROOT_WOOD_WALL.get(), 5, 5);
+        fireBlockAccessor.callSetFlammable(DABlocks.CRUDEROOT_WOOD_WALL.get(), 5, 5);
 		fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_CRUDEROOT_WOOD_WALL.get(), 5, 5);
 		fireBlockAccessor.callSetFlammable(DABlocks.ROSEROOT_WOOD_WALL.get(), 5, 5);
 		fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_ROSEROOT_WOOD_WALL.get(), 5, 5);
@@ -673,8 +715,10 @@ public class DABlocks {
 		fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_YAGROOT_WOOD_WALL.get(), 5, 5);
 		fireBlockAccessor.callSetFlammable(DABlocks.CONBERRY_WOOD_WALL.get(), 5, 5);
 		fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_CONBERRY_WOOD_WALL.get(), 5, 5);
-		fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_WOOD_WALL.get(), 5, 5);
-		fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_SUNROOT_WOOD_WALL.get(), 5, 5);
+        fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_WOOD_WALL.get(), 5, 5);
+        fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_SUNROOT_WOOD_WALL.get(), 5, 5);
+        fireBlockAccessor.callSetFlammable(DABlocks.EVERTEAL_WOOD_WALL.get(), 5, 5);
+        fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_EVERTEAL_WOOD_WALL.get(), 5, 5);
 
         fireBlockAccessor.callSetFlammable(DABlocks.CRUDEROOT_LOG_WALL.get(), 5, 5);
         fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_CRUDEROOT_LOG_WALL.get(), 5, 5);
@@ -686,7 +730,9 @@ public class DABlocks {
         fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_CONBERRY_LOG_WALL.get(), 5, 5);
         fireBlockAccessor.callSetFlammable(DABlocks.SUNROOT_LOG_WALL.get(), 5, 5);
         fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_SUNROOT_LOG_WALL.get(), 5, 5);
-	}
+        fireBlockAccessor.callSetFlammable(DABlocks.EVERTEAL_LOG_WALL.get(), 5, 5);
+        fireBlockAccessor.callSetFlammable(DABlocks.STRIPPED_EVERTEAL_LOG_WALL.get(), 5, 5);
+    }
 
 
 	private static boolean never(BlockState p_test_1_, BlockGetter p_test_2_, BlockPos p_test_3_) {

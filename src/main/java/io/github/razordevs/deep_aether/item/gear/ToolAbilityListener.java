@@ -18,7 +18,7 @@ public class ToolAbilityListener {
     public static void setupToolModifications(BlockEvent.BlockToolModificationEvent event) {
         BlockState oldState = event.getState();
         ItemAbility toolAction = event.getItemAbility();
-        BlockState newState = DAAbilityHooks.ToolHooks.setupToolActions(oldState, toolAction);
+        BlockState newState = DAAbilityHooks.ToolHooks.setupToolActions(event.getLevel(), event.getPos(), oldState, toolAction);
         if (newState != oldState && !event.isSimulated()) {
             event.setFinalState(newState);
         }
