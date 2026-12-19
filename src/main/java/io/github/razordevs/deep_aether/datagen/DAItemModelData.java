@@ -57,78 +57,14 @@ public class DAItemModelData extends AetherItemModelProvider {
         this.item(DAItems.ROSEROOT_BOAT.get());
         this.item(DAItems.ROSEROOT_CHEST_BOAT.get());
 
-        //Yagroot woodset
-        this.itemBlock(DABlocks.YAGROOT_WOOD.get());
-        this.itemBlock(DABlocks.YAGROOT_LOG.get());
-        this.itemBlock(DABlocks.STRIPPED_YAGROOT_WOOD.get());
-        this.itemBlock(DABlocks.STRIPPED_YAGROOT_LOG.get());
-        this.itemBlock(DABlocks.YAGROOT_PLANKS.get());
-        this.itemBlock(DABlocks.YAGROOT_SLAB.get());
-        this.itemBlock(DABlocks.YAGROOT_STAIRS.get());
-        this.itemFence(DABlocks.YAGROOT_FENCE.get(), DABlocks.YAGROOT_PLANKS.get());
-        this.itemBlock(DABlocks.YAGROOT_FENCE_GATE.get());
-        this.item(DABlocks.YAGROOT_DOOR.get().asItem());
-        this.itemBlock(DABlocks.YAGROOT_TRAPDOOR.get(), "_bottom");
-        this.itemButton(DABlocks.YAGROOT_BUTTON.get(), DABlocks.YAGROOT_PLANKS.get());
-        this.itemBlock(DABlocks.YAGROOT_PRESSURE_PLATE.get());
-        this.itemWallBlock(DABlocks.YAGROOT_WOOD_WALL.get(), DABlocks.YAGROOT_LOG.get());
-        this.itemWallBlock(DABlocks.STRIPPED_YAGROOT_WOOD_WALL.get(), DABlocks.STRIPPED_YAGROOT_LOG.get());
-        this.itemBlockFlat(DABlocks.YAGROOT_SAPLING.get());
-        this.itemBlock(DABlocks.YAGROOT_LEAVES.get());
-        this.item(DAItems.YAGROOT_SIGN.get());
-        this.itemBlock(DABlocks.YAGROOT_ROOTS.get());
-        this.itemBlock(DABlocks.MUDDY_YAGROOT_ROOTS.get());
-        this.item(DAItems.YAGROOT_HANGING_SIGN.get());
-        this.item(DAItems.YAGROOT_BOAT.get());
-        this.item(DAItems.YAGROOT_CHEST_BOAT.get());
+        this.woodset("yagroot");
+        this.woodset("cruderoot");
+        this.woodset("conberry");
+        this.woodset("sunroot");
+        this.woodset("everteal");
 
-        //Cruderoot woodset
-        this.itemBlock(DABlocks.CRUDEROOT_WOOD.get());
-        this.itemBlock(DABlocks.CRUDEROOT_LOG.get());
-        this.itemBlock(DABlocks.STRIPPED_CRUDEROOT_WOOD.get());
-        this.itemBlock(DABlocks.STRIPPED_CRUDEROOT_LOG.get());
-        this.itemBlock(DABlocks.CRUDEROOT_PLANKS.get());
-        this.itemBlock(DABlocks.CRUDEROOT_SLAB.get());
-        this.itemBlock(DABlocks.CRUDEROOT_STAIRS.get());
-        this.itemFence(DABlocks.CRUDEROOT_FENCE.get(), DABlocks.CRUDEROOT_PLANKS.get());
-        this.itemBlock(DABlocks.CRUDEROOT_FENCE_GATE.get());
-        this.item(DABlocks.CRUDEROOT_DOOR.get().asItem());
-        this.itemBlock(DABlocks.CRUDEROOT_TRAPDOOR.get(), "_bottom");
-        this.itemButton(DABlocks.CRUDEROOT_BUTTON.get(), DABlocks.CRUDEROOT_PLANKS.get());
-        this.itemBlock(DABlocks.CRUDEROOT_PRESSURE_PLATE.get());
-        this.itemWallBlock(DABlocks.CRUDEROOT_WOOD_WALL.get(), DABlocks.CRUDEROOT_LOG.get());
-        this.itemWallBlock(DABlocks.STRIPPED_CRUDEROOT_WOOD_WALL.get(), DABlocks.STRIPPED_CRUDEROOT_LOG.get());
-        this.itemBlockFlat(DABlocks.CRUDEROOT_SAPLING.get());
-        this.itemBlock(DABlocks.CRUDEROOT_LEAVES.get());
-        this.item(DAItems.CRUDEROOT_SIGN.get());
-        this.item(DAItems.CRUDEROOT_HANGING_SIGN.get());
-        this.item(DAItems.CRUDEROOT_BOAT.get());
-        this.item(DAItems.CRUDEROOT_CHEST_BOAT.get());
 
-        //Conberry woodset
-        this.itemBlock(DABlocks.CONBERRY_WOOD.get());
-        this.itemBlock(DABlocks.CONBERRY_LOG.get());
-        this.itemBlock(DABlocks.STRIPPED_CONBERRY_WOOD.get());
-        this.itemBlock(DABlocks.STRIPPED_CONBERRY_LOG.get());
-        this.itemBlock(DABlocks.CONBERRY_PLANKS.get());
-        this.itemBlock(DABlocks.CONBERRY_SLAB.get());
-        this.itemBlock(DABlocks.CONBERRY_STAIRS.get());
-        this.itemFence(DABlocks.CONBERRY_FENCE.get(), DABlocks.CONBERRY_PLANKS.get());
-        this.itemBlock(DABlocks.CONBERRY_FENCE_GATE.get());
-        this.item(DABlocks.CONBERRY_DOOR.get().asItem());
-        this.itemBlock(DABlocks.CONBERRY_TRAPDOOR.get(), "_bottom");
-        this.itemButton(DABlocks.CONBERRY_BUTTON.get(), DABlocks.CONBERRY_PLANKS.get());
-        this.itemBlock(DABlocks.CONBERRY_PRESSURE_PLATE.get());
-        this.itemWallBlock(DABlocks.CONBERRY_WOOD_WALL.get(), DABlocks.CONBERRY_LOG.get());
-        this.itemWallBlock(DABlocks.STRIPPED_CONBERRY_WOOD_WALL.get(), DABlocks.STRIPPED_CONBERRY_LOG.get());
-        this.itemBlockFlat(DABlocks.CONBERRY_SAPLING.get());
-        this.itemBlock(DABlocks.CONBERRY_LEAVES.get());
-        this.item(DAItems.CONBERRY_SIGN.get());
-        this.item(DAItems.CONBERRY_HANGING_SIGN.get());
-        this.item(DAItems.CONBERRY_BOAT.get());
-        this.item(DAItems.CONBERRY_CHEST_BOAT.get());
-
-        //Sunroot woodset
+        /*
         this.itemBlock(DABlocks.SUNROOT_WOOD.get());
         this.itemBlock(DABlocks.SUNROOT_LOG.get());
         this.itemBlock(DABlocks.STRIPPED_SUNROOT_WOOD.get());
@@ -149,7 +85,7 @@ public class DAItemModelData extends AetherItemModelProvider {
         this.item(DAItems.SUNROOT_SIGN.get());
         this.item(DAItems.SUNROOT_HANGING_SIGN.get());
         this.item(DAItems.SUNROOT_BOAT.get());
-        this.item(DAItems.SUNROOT_CHEST_BOAT.get());
+        this.item(DAItems.SUNROOT_CHEST_BOAT.get());*/
 
         //Mud blockset
         this.itemBlock(DABlocks.AETHER_COARSE_DIRT.get());
@@ -458,6 +394,30 @@ public class DAItemModelData extends AetherItemModelProvider {
         this.item(DAItems.MUSIC_DISC_HIMININN.get());
 
 //        this.item(DAItems.SUN_CLOCK.get());
+    }
+
+    private void woodset(String woodset) {
+        this.itemBlock(DADatagenUtils.fetchBlock(woodset + "_wood"));
+        this.itemBlock(DADatagenUtils.fetchBlock(woodset + "_log"));
+        this.itemBlock(DADatagenUtils.fetchBlock("stripped_" + woodset + "_wood"));
+        this.itemBlock(DADatagenUtils.fetchBlock("stripped_" + woodset + "_log"));
+        this.itemBlock(DADatagenUtils.fetchBlock(woodset + "_planks"));
+        this.itemBlock(DADatagenUtils.fetchBlock(woodset + "_slab"));
+        this.itemBlock(DADatagenUtils.fetchBlock(woodset + "_stairs"));
+        this.itemFence(DADatagenUtils.fetchBlock(woodset + "_fence"), DADatagenUtils.fetchBlock(woodset + "_planks"));
+        this.itemBlock(DADatagenUtils.fetchBlock(woodset + "_fence_gate"));
+        this.item(DADatagenUtils.fetchBlock(woodset + "_door").asItem());
+        this.itemBlock(DADatagenUtils.fetchBlock(woodset + "_trapdoor"), "_bottom");
+        this.itemButton(DADatagenUtils.fetchBlock(woodset + "_button"), DADatagenUtils.fetchBlock(woodset + "_planks"));
+        this.itemBlock(DADatagenUtils.fetchBlock(woodset + "_pressure_plate"));
+        this.itemWallBlock(DADatagenUtils.fetchBlock(woodset + "_wall"), DADatagenUtils.fetchBlock(woodset + "_log"));
+        this.itemWallBlock(DADatagenUtils.fetchBlock("stripped_" + woodset + "_wall"), DADatagenUtils.fetchBlock("stripped_" + woodset + "_log"));
+        this.itemBlockFlat(DADatagenUtils.fetchBlock(woodset + "_sapling"));
+        this.itemBlock(DADatagenUtils.fetchBlock(woodset + "_leaves"));
+        this.item(DADatagenUtils.fetchItem(woodset + "_sign"));
+        this.item(DADatagenUtils.fetchItem(woodset + "_hanging_sign"));
+        this.item(DADatagenUtils.fetchItem(woodset + "_boat"));
+        this.item(DADatagenUtils.fetchItem(woodset + "_chest_boat"));
     }
 
     public void aercloudItem(Block block) {

@@ -39,7 +39,7 @@ public class DungeonCompass extends Item {
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int i, boolean b) {
         super.inventoryTick(stack, level, entity, i, b);
         if(!stack.has(DADataComponentTypes.DUNGEON)){
-            stack.set(DADataComponentTypes.DUNGEON, DeepAether.getResource("brass_dungeon"));
+            stack.set(DADataComponentTypes.DUNGEON, DeepAether.get("brass_dungeon"));
         }
     }
 
@@ -62,7 +62,7 @@ public class DungeonCompass extends Item {
 
         ServerLevel level = (ServerLevel) player.level();
         if (!stack.has(DADataComponentTypes.DUNGEON)) {
-            stack.set(DADataComponentTypes.DUNGEON, DeepAether.getResource("brass_dungeon"));
+            stack.set(DADataComponentTypes.DUNGEON, DeepAether.get("brass_dungeon"));
         }
 
         var dungeon = stack.get(DADataComponentTypes.DUNGEON);

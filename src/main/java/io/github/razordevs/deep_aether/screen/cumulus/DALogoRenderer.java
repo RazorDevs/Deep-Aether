@@ -7,7 +7,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 public class DALogoRenderer extends AetherLogoRenderer {
-    private static final ResourceLocation DA_LOGO = DeepAether.getResource("textures/gui/cumulus/deep_aether.png");
+    private static final ResourceLocation DA_LOGO = DeepAether.get("textures/gui/cumulus/deep_aether.png");
     private final boolean keepLogoThroughFade;
     private final boolean alignedLeft;
 

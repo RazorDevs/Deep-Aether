@@ -6,6 +6,7 @@ import com.aetherteam.aether.item.AetherItems;
 import com.aetherteam.aether.loot.functions.DoubleDrops;
 import com.aetherteam.aether.mixin.mixins.common.accessor.BlockLootAccessor;
 import io.github.razordevs.deep_aether.block.behavior.GoldenVines;
+import io.github.razordevs.deep_aether.datagen.DADatagenUtils;
 import io.github.razordevs.deep_aether.init.DABlocks;
 import io.github.razordevs.deep_aether.init.DAItems;
 import net.minecraft.advancements.critereon.BlockPredicate;
@@ -91,106 +92,20 @@ public class DABlockLoot extends AetherBlockLootSubProvider {
         this.dropSelf(DABlocks.AERGLOW_BLOSSOM_BLOCK.get());
 
         //Yagroot woodset
-        this.dropSelf(DABlocks.YAGROOT_WOOD.get());
-        this.dropSelf(DABlocks.STRIPPED_YAGROOT_WOOD.get());
-        this.dropSelfDouble(DABlocks.YAGROOT_LOG.get());
-        this.dropSelf(DABlocks.STRIPPED_YAGROOT_LOG.get());
-        this.dropSelf(DABlocks.YAGROOT_PLANKS.get());
-        this.add(DABlocks.YAGROOT_SLAB.get(), this::createSlabItemTable);
-        this.dropSelf(DABlocks.YAGROOT_STAIRS.get());
-        this.dropSelf(DABlocks.YAGROOT_FENCE.get());
-        this.dropSelf(DABlocks.YAGROOT_FENCE_GATE.get());
-        this.add(DABlocks.YAGROOT_DOOR.get(), createDoorTable(DABlocks.YAGROOT_DOOR.get()));
-        this.dropSelf(DABlocks.YAGROOT_TRAPDOOR.get());
-        this.dropSelf(DABlocks.YAGROOT_BUTTON.get());
-        this.dropSelf(DABlocks.YAGROOT_PRESSURE_PLATE.get());
-        this.dropSelf(DABlocks.YAGROOT_WOOD_WALL.get());
-        this.dropSelf(DABlocks.STRIPPED_YAGROOT_WOOD_WALL.get());
-        this.dropSelf(DABlocks.YAGROOT_SAPLING.get());
-        this.dropPottedContents(DABlocks.POTTED_YAGROOT_SAPLING.get());
-        this.add(DABlocks.YAGROOT_LEAVES.get(), (leaves) -> droppingWithChancesAndSkyrootSticks(leaves, DABlocks.YAGROOT_SAPLING.get(), BlockLootAccessor.aether$getNormalLeavesSaplingChances()));
-        this.dropOther(DABlocks.YAGROOT_WALL_SIGN.get(), DABlocks.YAGROOT_SIGN.get());
-        this.dropSelf(DABlocks.YAGROOT_SIGN.get());
-        this.dropOther(DABlocks.YAGROOT_WALL_HANGING_SIGN.get(), DABlocks.YAGROOT_HANGING_SIGN.get());
-        this.dropSelf(DABlocks.YAGROOT_HANGING_SIGN.get());
+        this.woodset("yagroot");
         this.dropSelfDouble(DABlocks.YAGROOT_ROOTS.get());
         this.dropSelfDouble(DABlocks.AERCLOUD_ROOTS.get());
         this.dropSelf(DABlocks.MUDDY_YAGROOT_ROOTS.get());
         this.add(DABlocks.YAGROOT_VINE.get(), (vine) -> createVinesDrop(DABlocks.YAGROOT_VINE.get()));
         this.add(DABlocks.GLOWING_VINE.get(), (vine) -> createVinesDrop(Blocks.VINE));
 
-        //Cruderoot woodset
-        this.dropSelf(DABlocks.CRUDEROOT_WOOD.get());
-        this.dropSelf(DABlocks.STRIPPED_CRUDEROOT_WOOD.get());
-        this.dropSelfDouble(DABlocks.CRUDEROOT_LOG.get());
-        this.dropSelf(DABlocks.STRIPPED_CRUDEROOT_LOG.get());
-        this.dropSelf(DABlocks.CRUDEROOT_PLANKS.get());
-        this.add(DABlocks.CRUDEROOT_SLAB.get(), this::createSlabItemTable);
-        this.dropSelf(DABlocks.CRUDEROOT_STAIRS.get());
-        this.dropSelf(DABlocks.CRUDEROOT_FENCE.get());
-        this.dropSelf(DABlocks.CRUDEROOT_FENCE_GATE.get());
-        this.add(DABlocks.CRUDEROOT_DOOR.get(), createDoorTable(DABlocks.CRUDEROOT_DOOR.get()));
-        this.dropSelf(DABlocks.CRUDEROOT_TRAPDOOR.get());
-        this.dropSelf(DABlocks.CRUDEROOT_BUTTON.get());
-        this.dropSelf(DABlocks.CRUDEROOT_PRESSURE_PLATE.get());
-        this.dropSelf(DABlocks.CRUDEROOT_WOOD_WALL.get());
-        this.dropSelf(DABlocks.STRIPPED_CRUDEROOT_WOOD_WALL.get());
-        this.dropSelf(DABlocks.CRUDEROOT_SAPLING.get());
-        this.dropPottedContents(DABlocks.POTTED_CRUDEROOT_SAPLING.get());
-        this.add(DABlocks.CRUDEROOT_LEAVES.get(), (leaves) -> droppingWithChancesAndSkyrootSticks(leaves, DABlocks.CRUDEROOT_SAPLING.get(), BlockLootAccessor.aether$getNormalLeavesSaplingChances()));
-        this.dropOther(DABlocks.CRUDEROOT_WALL_SIGN.get(), DABlocks.CRUDEROOT_SIGN.get());
-        this.dropSelf(DABlocks.CRUDEROOT_SIGN.get());
-        this.dropOther(DABlocks.CRUDEROOT_WALL_HANGING_SIGN.get(), DABlocks.CRUDEROOT_HANGING_SIGN.get());
-        this.dropSelf(DABlocks.CRUDEROOT_HANGING_SIGN.get());
+        this.woodset("cruderoot");
+        this.woodset("conberry");
 
-        //Conberry woodset
-        this.dropSelf(DABlocks.CONBERRY_WOOD.get());
-        this.dropSelf(DABlocks.STRIPPED_CONBERRY_WOOD.get());
-        this.dropSelfDouble(DABlocks.CONBERRY_LOG.get());
-        this.dropSelfDouble(DABlocks.STRIPPED_CONBERRY_LOG.get());
-        this.dropSelf(DABlocks.CONBERRY_PLANKS.get());
-        this.add(DABlocks.CONBERRY_SLAB.get(), this::createSlabItemTable);
-        this.dropSelf(DABlocks.CONBERRY_STAIRS.get());
-        this.dropSelf(DABlocks.CONBERRY_FENCE.get());
-        this.dropSelf(DABlocks.CONBERRY_FENCE_GATE.get());
-        this.add(DABlocks.CONBERRY_DOOR.get(), createDoorTable(DABlocks.CONBERRY_DOOR.get()));
-        this.dropSelf(DABlocks.CONBERRY_TRAPDOOR.get());
-        this.dropSelf(DABlocks.CONBERRY_BUTTON.get());
-        this.dropSelf(DABlocks.CONBERRY_PRESSURE_PLATE.get());
-        this.dropSelf(DABlocks.CONBERRY_WOOD_WALL.get());
-        this.dropSelf(DABlocks.STRIPPED_CONBERRY_WOOD_WALL.get());
-        this.dropSelf(DABlocks.CONBERRY_SAPLING.get());
-        this.dropPottedContents(DABlocks.POTTED_CONBERRY_SAPLING.get());
-        this.add(DABlocks.CONBERRY_LEAVES.get(), (leaves) -> droppingWithChancesAndSkyrootSticks(leaves, DABlocks.CONBERRY_SAPLING.get(), BlockLootAccessor.aether$getNormalLeavesSaplingChances()));
-        this.dropOther(DABlocks.CONBERRY_WALL_SIGN.get(), DABlocks.CONBERRY_SIGN.get());
-        this.dropSelf(DABlocks.CONBERRY_SIGN.get());
-        this.dropOther(DABlocks.CONBERRY_WALL_HANGING_SIGN.get(), DABlocks.CONBERRY_HANGING_SIGN.get());
-        this.dropSelf(DABlocks.CONBERRY_HANGING_SIGN.get());
-
-        //Sunroot woodet
-        this.dropSelf(DABlocks.SUNROOT_WOOD.get());
-        this.dropSelf(DABlocks.STRIPPED_SUNROOT_WOOD.get());
-        this.dropSelfDouble(DABlocks.SUNROOT_LOG.get());
-        this.dropSelfDouble(DABlocks.STRIPPED_SUNROOT_LOG.get());
-        this.dropSelf(DABlocks.SUNROOT_PLANKS.get());
-        this.add(DABlocks.SUNROOT_SLAB.get(), this::createSlabItemTable);
-        this.dropSelf(DABlocks.SUNROOT_STAIRS.get());
-        this.dropSelf(DABlocks.SUNROOT_FENCE.get());
-        this.dropSelf(DABlocks.SUNROOT_FENCE_GATE.get());
-        this.add(DABlocks.SUNROOT_DOOR.get(), createDoorTable(DABlocks.SUNROOT_DOOR.get()));
-        this.dropSelf(DABlocks.SUNROOT_TRAPDOOR.get());
-        this.dropSelf(DABlocks.SUNROOT_BUTTON.get());
-        this.dropSelf(DABlocks.SUNROOT_PRESSURE_PLATE.get());
-        this.dropSelf(DABlocks.SUNROOT_WOOD_WALL.get());
-        this.dropSelf(DABlocks.STRIPPED_SUNROOT_WOOD_WALL.get());
-        this.dropSelf(DABlocks.SUNROOT_SAPLING.get());
-        this.dropPottedContents(DABlocks.POTTED_SUNROOT_SAPLING.get());
-        this.add(DABlocks.SUNROOT_LEAVES.get(), (leaves) -> droppingWithChancesAndSkyrootSticks(leaves, DABlocks.SUNROOT_SAPLING.get(), BlockLootAccessor.aether$getNormalLeavesSaplingChances()));
-        this.dropOther(DABlocks.SUNROOT_WALL_SIGN.get(), DABlocks.SUNROOT_SIGN.get());
-        this.dropSelf(DABlocks.SUNROOT_SIGN.get());
-        this.dropOther(DABlocks.SUNROOT_WALL_HANGING_SIGN.get(), DABlocks.SUNROOT_HANGING_SIGN.get());
-        this.dropSelf(DABlocks.SUNROOT_HANGING_SIGN.get());
+        this.woodset("sunroot");
         this.dropSelf(DABlocks.SUNROOT_HANGER.get());
+
+        this.woodset("everteal");
 
         //Totems
         this.dropSelf(DABlocks.MOA_TOTEM.get());
@@ -416,6 +331,31 @@ public class DABlockLoot extends AetherBlockLootSubProvider {
         //Treasure Reforging compat
         this.dropSelf(DABlocks.SQUALL_BLOCK.get());
 
+    }
+
+    private void woodset(String woodset) {
+        this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_wood"));
+        this.dropSelf(DADatagenUtils.fetchBlock("stripped_" + woodset + "_wood"));
+        this.dropSelfDouble(DADatagenUtils.fetchBlock(woodset + "_log"));
+        this.dropSelfDouble(DADatagenUtils.fetchBlock("stripped_" + woodset + "_log"));
+        this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_planks"));
+        this.add(DADatagenUtils.fetchBlock(woodset + "_slab"), this::createSlabItemTable);
+        this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_stairs"));
+        this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_fence"));
+        this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_fence_gate"));
+        this.add(DADatagenUtils.fetchBlock(woodset + "_door"), createDoorTable(DADatagenUtils.fetchBlock(woodset + "_door")));
+        this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_trapdoor"));
+        this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_button"));
+        this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_pressure_plate"));
+        this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_wall"));
+        this.dropSelf(DADatagenUtils.fetchBlock("stripped_" + woodset + "_wall"));
+        this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_sapling"));
+        this.dropPottedContents(DADatagenUtils.fetchBlock("potted_" + woodset + "_sapling"));
+        this.add(DADatagenUtils.fetchBlock(woodset + "_leaves"), (leaves) -> droppingWithChancesAndSkyrootSticks(leaves, DADatagenUtils.fetchBlock(woodset + "_sapling"), BlockLootAccessor.aether$getNormalLeavesSaplingChances()));
+        this.dropOther(DADatagenUtils.fetchBlock(woodset + "_wall_sign"), DADatagenUtils.fetchBlock(woodset + "_sign"));
+        this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_sign"));
+        this.dropOther(DADatagenUtils.fetchBlock(woodset + "_wall_hanging_sign"), DADatagenUtils.fetchBlock(woodset + "_hanging_sign"));
+        this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_hanging_sign"));
     }
 
     protected static LootTable.Builder createGoldenVinesDrop(Block p_251070_) {

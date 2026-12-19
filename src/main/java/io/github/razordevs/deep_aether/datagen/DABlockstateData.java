@@ -5,6 +5,7 @@ import com.aetherteam.aether.data.providers.AetherBlockStateProvider;
 import io.github.razordevs.deep_aether.DeepAether;
 import io.github.razordevs.deep_aether.init.DABlocks;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.*;
@@ -27,6 +28,7 @@ public class DABlockstateData extends AetherBlockStateProvider {
     @Override
     public void registerStatesAndModels() {
         this.blockDoubleDrops(DABlocks.HIGHSTONE.get());
+
         //Roseroot woodset
         this.wood((RotatedPillarBlock) DABlocks.ROSEROOT_WOOD.get(), (RotatedPillarBlock) DABlocks.ROSEROOT_LOG.get());
         this.log((RotatedPillarBlock) DABlocks.ROSEROOT_LOG.get());
@@ -55,94 +57,34 @@ public class DABlockstateData extends AetherBlockStateProvider {
         this.signBlock((StandingSignBlock) DABlocks.ROSEROOT_SIGN.get(), (WallSignBlock) DABlocks.ROSEROOT_WALL_SIGN.get(), this.texture(this.name(DABlocks.ROSEROOT_PLANKS.get())));
         this.hangingSignBlock(DABlocks.ROSEROOT_HANGING_SIGN.get(), (WallHangingSignBlock) DABlocks.ROSEROOT_WALL_HANGING_SIGN.get(), this.texture(this.name(DABlocks.STRIPPED_ROSEROOT_LOG.get())));
 
-        //Yagroot woodset
-        this.wood((RotatedPillarBlock) DABlocks.YAGROOT_WOOD.get(), (RotatedPillarBlock) DABlocks.YAGROOT_LOG.get());
-        this.log((RotatedPillarBlock) DABlocks.YAGROOT_LOG.get());
-        this.wood((RotatedPillarBlock) DABlocks.STRIPPED_YAGROOT_WOOD.get(), (RotatedPillarBlock) DABlocks.STRIPPED_YAGROOT_LOG.get());
-        this.log((RotatedPillarBlock) DABlocks.STRIPPED_YAGROOT_LOG.get());
-        this.block(DABlocks.YAGROOT_PLANKS.get());
-        this.slab((SlabBlock) DABlocks.YAGROOT_SLAB.get(), DABlocks.YAGROOT_PLANKS.get());
-        this.stairs((StairBlock) DABlocks.YAGROOT_STAIRS.get(), DABlocks.YAGROOT_PLANKS.get());
-        this.fence((FenceBlock) DABlocks.YAGROOT_FENCE.get(), DABlocks.YAGROOT_PLANKS.get());
-        this.fenceGateBlock((FenceGateBlock) DABlocks.YAGROOT_FENCE_GATE.get(), DABlocks.YAGROOT_PLANKS.get());
-        this.doorBlock((DoorBlock) DABlocks.YAGROOT_DOOR.get(), this.texture(this.name(DABlocks.YAGROOT_DOOR.get())+ "_bottom"), this.texture(this.name(DABlocks.YAGROOT_DOOR.get())+ "_top"));
-        this.trapdoorBlock((TrapDoorBlock) DABlocks.YAGROOT_TRAPDOOR.get(), this.texture(this.name(DABlocks.YAGROOT_TRAPDOOR.get())), false);
-        this.buttonBlock((ButtonBlock) DABlocks.YAGROOT_BUTTON.get(), this.texture(this.name(DABlocks.YAGROOT_PLANKS.get())));
-        this.pressurePlateBlock((PressurePlateBlock) DABlocks.YAGROOT_PRESSURE_PLATE.get(), this.texture(this.name(DABlocks.YAGROOT_PLANKS.get())));
-        this.wallBlock((WallBlock) DABlocks.YAGROOT_WOOD_WALL.get(), DABlocks.YAGROOT_LOG.get());
-        this.wallBlock((WallBlock) DABlocks.STRIPPED_YAGROOT_WOOD_WALL.get(), DABlocks.STRIPPED_YAGROOT_LOG.get());
-        this.saplingBlock(DABlocks.YAGROOT_SAPLING.get());
-        this.pottedPlant(DABlocks.POTTED_YAGROOT_SAPLING.get(), DABlocks.YAGROOT_SAPLING.get());
-        this.block(DABlocks.YAGROOT_LEAVES.get());
-        this.signBlock((StandingSignBlock) DABlocks.YAGROOT_SIGN.get(), (WallSignBlock) DABlocks.YAGROOT_WALL_SIGN.get(), this.texture(this.name(DABlocks.YAGROOT_PLANKS.get())));
-        this.hangingSignBlock(DABlocks.YAGROOT_HANGING_SIGN.get(), (WallHangingSignBlock) DABlocks.YAGROOT_WALL_HANGING_SIGN.get(), this.texture(this.name(DABlocks.STRIPPED_YAGROOT_LOG.get())));
+        this.woodset("yagroot");
+        this.woodset("cruderoot");
+        this.woodset("conberry");
+        this.woodset("sunroot");
+        this.woodset("everteal");
 
-        //Cruderoot woodset
-        this.wood((RotatedPillarBlock) DABlocks.CRUDEROOT_WOOD.get(), (RotatedPillarBlock) DABlocks.CRUDEROOT_LOG.get());
-        this.log((RotatedPillarBlock) DABlocks.CRUDEROOT_LOG.get());
-        this.wood((RotatedPillarBlock) DABlocks.STRIPPED_CRUDEROOT_WOOD.get(), (RotatedPillarBlock) DABlocks.STRIPPED_CRUDEROOT_LOG.get());
-        this.log((RotatedPillarBlock) DABlocks.STRIPPED_CRUDEROOT_LOG.get());
-        this.block(DABlocks.CRUDEROOT_PLANKS.get());
-        this.slab((SlabBlock) DABlocks.CRUDEROOT_SLAB.get(), DABlocks.CRUDEROOT_PLANKS.get());
-        this.stairs((StairBlock) DABlocks.CRUDEROOT_STAIRS.get(), DABlocks.CRUDEROOT_PLANKS.get());
-        this.fence((FenceBlock) DABlocks.CRUDEROOT_FENCE.get(), DABlocks.CRUDEROOT_PLANKS.get());
-        this.fenceGateBlock((FenceGateBlock) DABlocks.CRUDEROOT_FENCE_GATE.get(), DABlocks.CRUDEROOT_PLANKS.get());
-        this.doorBlock((DoorBlock) DABlocks.CRUDEROOT_DOOR.get(), this.texture(this.name(DABlocks.CRUDEROOT_DOOR.get())+ "_bottom"), this.texture(this.name(DABlocks.CRUDEROOT_DOOR.get())+ "_top"));
-        this.trapdoorBlock((TrapDoorBlock) DABlocks.CRUDEROOT_TRAPDOOR.get(), this.texture(this.name(DABlocks.CRUDEROOT_TRAPDOOR.get())), false);
-        this.buttonBlock((ButtonBlock) DABlocks.CRUDEROOT_BUTTON.get(), this.texture(this.name(DABlocks.CRUDEROOT_PLANKS.get())));
-        this.pressurePlateBlock((PressurePlateBlock) DABlocks.CRUDEROOT_PRESSURE_PLATE.get(), this.texture(this.name(DABlocks.CRUDEROOT_PLANKS.get())));
-        this.wallBlock((WallBlock) DABlocks.CRUDEROOT_WOOD_WALL.get(), DABlocks.CRUDEROOT_LOG.get());
-        this.wallBlock((WallBlock) DABlocks.STRIPPED_CRUDEROOT_WOOD_WALL.get(), DABlocks.STRIPPED_CRUDEROOT_LOG.get());
-        this.saplingBlock(DABlocks.CRUDEROOT_SAPLING.get());
-        this.pottedPlant(DABlocks.POTTED_CRUDEROOT_SAPLING.get(), DABlocks.CRUDEROOT_SAPLING.get());
-        this.block(DABlocks.CRUDEROOT_LEAVES.get());
-        this.signBlock((StandingSignBlock) DABlocks.CRUDEROOT_SIGN.get(), (WallSignBlock) DABlocks.CRUDEROOT_WALL_SIGN.get(), this.texture(this.name(DABlocks.CRUDEROOT_PLANKS.get())));
-        this.hangingSignBlock(DABlocks.CRUDEROOT_HANGING_SIGN.get(), (WallHangingSignBlock) DABlocks.CRUDEROOT_WALL_HANGING_SIGN.get(), this.texture(this.name(DABlocks.STRIPPED_CRUDEROOT_LOG.get())));
-
-
-        //Conberry woodset
-        this.wood((RotatedPillarBlock) DABlocks.CONBERRY_WOOD.get(), (RotatedPillarBlock) DABlocks.CONBERRY_LOG.get());
-        this.log((RotatedPillarBlock) DABlocks.CONBERRY_LOG.get());
-        this.wood((RotatedPillarBlock) DABlocks.STRIPPED_CONBERRY_WOOD.get(), (RotatedPillarBlock) DABlocks.STRIPPED_CONBERRY_LOG.get());
-        this.log((RotatedPillarBlock) DABlocks.STRIPPED_CONBERRY_LOG.get());
-        this.block(DABlocks.CONBERRY_PLANKS.get());
-        this.slab((SlabBlock) DABlocks.CONBERRY_SLAB.get(), DABlocks.CONBERRY_PLANKS.get());
-        this.stairs((StairBlock) DABlocks.CONBERRY_STAIRS.get(), DABlocks.CONBERRY_PLANKS.get());
-        this.fence((FenceBlock) DABlocks.CONBERRY_FENCE.get(), DABlocks.CONBERRY_PLANKS.get());
-        this.fenceGateBlock((FenceGateBlock) DABlocks.CONBERRY_FENCE_GATE.get(), DABlocks.CONBERRY_PLANKS.get());
-        this.doorBlock((DoorBlock) DABlocks.CONBERRY_DOOR.get(), this.texture(this.name(DABlocks.CONBERRY_DOOR.get())+ "_bottom"), this.texture(this.name(DABlocks.CONBERRY_DOOR.get())+ "_top"));
-        this.trapdoorBlock((TrapDoorBlock) DABlocks.CONBERRY_TRAPDOOR.get(), this.texture(this.name(DABlocks.CONBERRY_TRAPDOOR.get())), false);
-        this.buttonBlock((ButtonBlock) DABlocks.CONBERRY_BUTTON.get(), this.texture(this.name(DABlocks.CONBERRY_PLANKS.get())));
-        this.pressurePlateBlock((PressurePlateBlock) DABlocks.CONBERRY_PRESSURE_PLATE.get(), this.texture(this.name(DABlocks.CONBERRY_PLANKS.get())));
-        this.wallBlock((WallBlock) DABlocks.CONBERRY_WOOD_WALL.get(), DABlocks.CONBERRY_LOG.get());
-        this.wallBlock((WallBlock) DABlocks.STRIPPED_CONBERRY_WOOD_WALL.get(), DABlocks.STRIPPED_CONBERRY_LOG.get());
-        this.saplingBlock(DABlocks.CONBERRY_SAPLING.get());
-        this.pottedPlant(DABlocks.POTTED_CONBERRY_SAPLING.get(), DABlocks.CONBERRY_SAPLING.get());
-        this.block(DABlocks.CONBERRY_LEAVES.get());
-        this.signBlock((StandingSignBlock) DABlocks.CONBERRY_SIGN.get(), (WallSignBlock) DABlocks.CONBERRY_WALL_SIGN.get(), this.texture(this.name(DABlocks.CONBERRY_PLANKS.get())));
-        this.hangingSignBlock(DABlocks.CONBERRY_HANGING_SIGN.get(), (WallHangingSignBlock) DABlocks.CONBERRY_WALL_HANGING_SIGN.get(), this.texture(this.name(DABlocks.STRIPPED_CONBERRY_LOG.get())));
-
-
-        //Sunroot woodset
-        this.wood((RotatedPillarBlock) DABlocks.SUNROOT_WOOD.get(), (RotatedPillarBlock) DABlocks.SUNROOT_LOG.get());
-        this.log((RotatedPillarBlock) DABlocks.SUNROOT_LOG.get());
-        this.wood((RotatedPillarBlock) DABlocks.STRIPPED_SUNROOT_WOOD.get(), (RotatedPillarBlock) DABlocks.STRIPPED_SUNROOT_LOG.get());
-        this.log((RotatedPillarBlock) DABlocks.STRIPPED_SUNROOT_LOG.get());
-        this.block(DABlocks.SUNROOT_PLANKS.get());
-        this.slab((SlabBlock) DABlocks.SUNROOT_SLAB.get(), DABlocks.SUNROOT_PLANKS.get());
-        this.stairs((StairBlock) DABlocks.SUNROOT_STAIRS.get(), DABlocks.SUNROOT_PLANKS.get());
-        this.fence((FenceBlock) DABlocks.SUNROOT_FENCE.get(), DABlocks.SUNROOT_PLANKS.get());
-        this.fenceGateBlock((FenceGateBlock) DABlocks.SUNROOT_FENCE_GATE.get(), DABlocks.SUNROOT_PLANKS.get());
-        this.doorBlock((DoorBlock) DABlocks.SUNROOT_DOOR.get(), this.texture(this.name(DABlocks.SUNROOT_DOOR.get())+ "_bottom"), this.texture(this.name(DABlocks.SUNROOT_DOOR.get())+ "_top"));
-        this.trapdoorBlock((TrapDoorBlock) DABlocks.SUNROOT_TRAPDOOR.get(), this.texture(this.name(DABlocks.SUNROOT_TRAPDOOR.get())), false);
-        this.buttonBlock((ButtonBlock) DABlocks.SUNROOT_BUTTON.get(), this.texture(this.name(DABlocks.SUNROOT_PLANKS.get())));
-        this.pressurePlateBlock((PressurePlateBlock) DABlocks.SUNROOT_PRESSURE_PLATE.get(), this.texture(this.name(DABlocks.SUNROOT_PLANKS.get())));
-        this.wallBlock((WallBlock) DABlocks.SUNROOT_WOOD_WALL.get(), DABlocks.SUNROOT_LOG.get());
-        this.wallBlock((WallBlock) DABlocks.STRIPPED_SUNROOT_WOOD_WALL.get(), DABlocks.STRIPPED_SUNROOT_LOG.get());
-        this.saplingBlock(DABlocks.SUNROOT_SAPLING.get());
-        this.pottedPlant(DABlocks.POTTED_SUNROOT_SAPLING.get(), DABlocks.SUNROOT_SAPLING.get());
-        this.signBlock((StandingSignBlock) DABlocks.SUNROOT_SIGN.get(), (WallSignBlock) DABlocks.SUNROOT_WALL_SIGN.get(), this.texture(this.name(DABlocks.SUNROOT_PLANKS.get())));
-        this.hangingSignBlock(DABlocks.SUNROOT_HANGING_SIGN.get(), (WallHangingSignBlock) DABlocks.SUNROOT_WALL_HANGING_SIGN.get(), this.texture(this.name(DABlocks.STRIPPED_SUNROOT_LOG.get())));
+        /*
+        this.wood((RotatedPillarBlock) DABlocks.EVERTEAL_WOOD.get(), (RotatedPillarBlock) DABlocks.EVERTEAL_LOG.get());
+        this.log((RotatedPillarBlock) DABlocks.EVERTEAL_LOG.get());
+        this.wood((RotatedPillarBlock) DABlocks.STRIPPED_EVERTEAL_WOOD.get(), (RotatedPillarBlock) DABlocks.STRIPPED_EVERTEAL_LOG.get());
+        this.log((RotatedPillarBlock) DABlocks.STRIPPED_EVERTEAL_LOG.get());
+        this.block(DABlocks.EVERTEAL_PLANKS.get());
+        this.slab((SlabBlock) DABlocks.EVERTEAL_SLAB.get(), DABlocks.EVERTEAL_PLANKS.get());
+        this.stairs((StairBlock) DABlocks.EVERTEAL_STAIRS.get(), DABlocks.EVERTEAL_PLANKS.get());
+        this.fence((FenceBlock) DABlocks.EVERTEAL_FENCE.get(), DABlocks.EVERTEAL_PLANKS.get());
+        this.fenceGateBlock((FenceGateBlock) DABlocks.EVERTEAL_FENCE_GATE.get(), DABlocks.EVERTEAL_PLANKS.get());
+        this.doorBlock((DoorBlock) DABlocks.EVERTEAL_DOOR.get(), this.texture(this.name(DABlocks.EVERTEAL_DOOR.get())+ "_bottom"), this.texture(this.name(DABlocks.EVERTEAL_DOOR.get())+ "_top"));
+        this.trapdoorBlock((TrapDoorBlock) DABlocks.EVERTEAL_TRAPDOOR.get(), this.texture(this.name(DABlocks.EVERTEAL_TRAPDOOR.get())), false);
+        this.buttonBlock((ButtonBlock) DABlocks.EVERTEAL_BUTTON.get(), this.texture(this.name(DABlocks.EVERTEAL_PLANKS.get())));
+        this.pressurePlateBlock((PressurePlateBlock) DABlocks.EVERTEAL_PRESSURE_PLATE.get(), this.texture(this.name(DABlocks.EVERTEAL_PLANKS.get())));
+        this.wallBlock((WallBlock) DABlocks.EVERTEAL_WOOD_WALL.get(), DABlocks.EVERTEAL_LOG.get());
+        this.wallBlock((WallBlock) DABlocks.STRIPPED_EVERTEAL_WOOD_WALL.get(), DABlocks.STRIPPED_EVERTEAL_LOG.get());
+        this.saplingBlock(DABlocks.EVERTEAL_SAPLING.get());
+        this.pottedPlant(DABlocks.POTTED_EVERTEAL_SAPLING.get(), DABlocks.EVERTEAL_SAPLING.get());
+        this.block(DABlocks.EVERTEAL_LEAVES.get());
+        this.signBlock((StandingSignBlock) DABlocks.EVERTEAL_SIGN.get(), (WallSignBlock) DABlocks.EVERTEAL_WALL_SIGN.get(), this.texture(this.name(DABlocks.EVERTEAL_PLANKS.get())));
+        this.hangingSignBlock(DABlocks.EVERTEAL_HANGING_SIGN.get(), (WallHangingSignBlock) DABlocks.EVERTEAL_WALL_HANGING_SIGN.get(), this.texture(this.name(DABlocks.STRIPPED_EVERTEAL_LOG.get())));
+        */
 
         //Mud blockset
         this.blockDoubleDrops(DABlocks.AETHER_MUD.get());
@@ -394,6 +336,32 @@ public class DABlockstateData extends AetherBlockStateProvider {
         this.getVariantBuilder(block).partialState().addModels(new ConfiguredModel(combiner));
     }
 
+    private void woodset(String woodType) {
+        this.wood((RotatedPillarBlock) fetchBlock(woodType + "_wood"), (RotatedPillarBlock) fetchBlock(woodType + "_log"));
+        this.log((RotatedPillarBlock) fetchBlock(woodType + "_log"));
+        this.wood((RotatedPillarBlock) fetchBlock("stripped_" + woodType + "_wood"), (RotatedPillarBlock) fetchBlock("stripped_" + woodType + "_log"));
+        this.log((RotatedPillarBlock) fetchBlock("stripped_" + woodType + "_log"));
+        this.block(fetchBlock(woodType + "_planks"));
+        this.slab((SlabBlock) fetchBlock(woodType + "_slab"), fetchBlock(woodType + "_planks"));
+        this.stairs((StairBlock) fetchBlock(woodType + "_stairs"), fetchBlock(woodType + "_planks"));
+        this.fence((FenceBlock) fetchBlock(woodType + "_fence"), fetchBlock(woodType + "_planks"));
+        this.fenceGateBlock((FenceGateBlock) fetchBlock(woodType + "_fence_gate"), fetchBlock(woodType + "_planks"));
+        this.doorBlock((DoorBlock) fetchBlock(woodType + "_door"), this.texture(this.name(fetchBlock(woodType + "_door"))+ "_bottom"), this.texture(this.name(fetchBlock(woodType + "_door"))+ "_top"));
+        this.trapdoorBlock((TrapDoorBlock) fetchBlock(woodType + "_trapdoor"), this.texture(this.name(fetchBlock(woodType + "_trapdoor"))), false);
+        this.buttonBlock((ButtonBlock) fetchBlock(woodType + "_button"), this.texture(this.name(fetchBlock(woodType + "_planks"))));
+        this.pressurePlateBlock((PressurePlateBlock) fetchBlock(woodType + "_pressure_plate"), this.texture(this.name(fetchBlock(woodType + "_planks"))));
+        this.wallBlock((WallBlock) fetchBlock(woodType + "_wall"), fetchBlock(woodType + "_log"));
+        this.wallBlock((WallBlock) fetchBlock("stripped_" + woodType + "_wall"), fetchBlock("stripped_" + woodType + "_log"));
+        this.saplingBlock(fetchBlock(woodType + "_sapling"));
+        this.pottedPlant(fetchBlock("potted_"+ woodType + "_sapling"), fetchBlock(woodType + "_sapling"));
+        this.block(fetchBlock(woodType + "_leaves"));
+        this.signBlock((StandingSignBlock) fetchBlock(woodType + "_sign"), (WallSignBlock) fetchBlock(woodType + "_wall_sign"), this.texture(this.name(fetchBlock(woodType + "_planks"))));
+        this.hangingSignBlock((CeilingHangingSignBlock) fetchBlock(woodType + "_hanging_sign"), (WallHangingSignBlock) fetchBlock(woodType + "_wall_hanging_sign"), this.texture(this.name(fetchBlock("stripped_" + woodType + "_log"))));
+    }
+
+    private Block fetchBlock(String name) {
+        return BuiltInRegistries.BLOCK.get(DeepAether.get(name));
+    }
 
     //GENESIS COMPAT
 
@@ -422,6 +390,8 @@ public class DABlockstateData extends AetherBlockStateProvider {
         this.logWallBlock(DABlocks.STRIPPED_CONBERRY_LOG_WALL.get(), DABlocks.STRIPPED_CONBERRY_LOG.get(), DeepAether.MODID, true, postBig, postShort, postTall, side, sideAlt, sideTall, sideTallAlt, sideShort, sideAltShort, sideTallShort, sideTallAltShort);
         this.logWallBlock(DABlocks.SUNROOT_LOG_WALL.get(), DABlocks.SUNROOT_LOG.get(), DeepAether.MODID, true, postBig, postShort, postTall, side, sideAlt, sideTall, sideTallAlt, sideShort, sideAltShort, sideTallShort, sideTallAltShort);
         this.logWallBlock(DABlocks.STRIPPED_SUNROOT_LOG_WALL.get(), DABlocks.STRIPPED_SUNROOT_LOG.get(), DeepAether.MODID, true, postBig, postShort, postTall, side, sideAlt, sideTall, sideTallAlt, sideShort, sideAltShort, sideTallShort, sideTallAltShort);
+        this.logWallBlock(DABlocks.EVERTEAL_LOG_WALL.get(), DABlocks.EVERTEAL_LOG.get(), DeepAether.MODID, true, postBig, postShort, postTall, side, sideAlt, sideTall, sideTallAlt, sideShort, sideAltShort, sideTallShort, sideTallAltShort);
+        this.logWallBlock(DABlocks.STRIPPED_EVERTEAL_LOG_WALL.get(), DABlocks.STRIPPED_EVERTEAL_LOG.get(), DeepAether.MODID, true, postBig, postShort, postTall, side, sideAlt, sideTall, sideTallAlt, sideShort, sideAltShort, sideTallShort, sideTallAltShort);
     }
 
     public void logWallBlock(WallBlock block, Block baseBlock, String modid, boolean postUsesTop, ModelFile postBig, ModelFile postShort, ModelFile postTall, ModelFile side, ModelFile sideAlt, ModelFile sideTall, ModelFile sideTallAlt, ModelFile sideShort, ModelFile sideAltShort, ModelFile sideTallShort, ModelFile sideTallAltShort) {

@@ -20,8 +20,8 @@ public class DAMenus implements MenuInitializer {
     private static final Component DA_LEFT_NAME = Component.translatable("deep_aether.menu_title.deep_aether_left");
 
     // Menus
-    public static final Menu DEEP_AETHER = new Menu(DEEP_AETHER_ICON, DA_NAME, new DATitleScreen(false), new Menu.Properties().music(DATitleScreen.MENU).panorama(new CubeMap(DeepAether.getResource("textures/gui/cumulus/panorama"))));
-    public static final Menu DEEP_AETHER_LEFT = new Menu(DEEP_AETHER_ICON, DA_LEFT_NAME, new DATitleScreen(true), new Menu.Properties().music(DATitleScreen.MENU).panorama(new CubeMap(DeepAether.getResource("textures/gui/cumulus/panorama"))));
+    public static final Menu DEEP_AETHER = new Menu(DEEP_AETHER_ICON, DA_NAME, new DATitleScreen(false), new Menu.Properties().music(DATitleScreen.MENU).panorama(new CubeMap(DeepAether.get("textures/gui/cumulus/panorama"))));
+    public static final Menu DEEP_AETHER_LEFT = new Menu(DEEP_AETHER_ICON, DA_LEFT_NAME, new DATitleScreen(true), new Menu.Properties().music(DATitleScreen.MENU).panorama(new CubeMap(DeepAether.get("textures/gui/cumulus/panorama"))));
 
     @Override
     public void registerMenus(MenuRegisterCallback menuRegisterCallback) {

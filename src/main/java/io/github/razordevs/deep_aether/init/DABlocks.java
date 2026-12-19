@@ -758,7 +758,7 @@ public class DABlocks {
 		public static final ResourceKey<Block> ATTACHED_SQUASH_STEM = createKey("attached_squash_stem");
 
 		private static ResourceKey<Block> createKey(String pId) {
-			return ResourceKey.create(Registries.BLOCK, DeepAether.getResource( pId));
+			return ResourceKey.create(Registries.BLOCK, DeepAether.get( pId));
 		}
 	}
 
@@ -766,7 +766,7 @@ public class DABlocks {
 		public static final ResourceKey<Item> SQUASH_SEEDS = createKey("squash_seeds");
 
 		private static ResourceKey<Item> createKey(String pId) {
-			return ResourceKey.create(Registries.ITEM, DeepAether.getResource( pId));
+			return ResourceKey.create(Registries.ITEM, DeepAether.get( pId));
 		}
 	}
 }

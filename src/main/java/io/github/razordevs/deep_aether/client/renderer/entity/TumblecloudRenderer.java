@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 
 public class TumblecloudRenderer extends EntityRenderer<Tumblecloud> {
-    public static final ResourceLocation TEXTURE = DeepAether.getResource("textures/entity/tumblecloud.png");
+    public static final ResourceLocation TEXTURE = DeepAether.get("textures/entity/tumblecloud.png");
     private final CrystalModel<Tumblecloud> crystal;
 
     public TumblecloudRenderer(EntityRendererProvider.Context context) {

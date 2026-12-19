@@ -102,6 +102,20 @@ public class DATabs {
                     DABlocks.SUNROOT_TRAPDOOR.get(),
                     DABlocks.SUNROOT_PRESSURE_PLATE.get(),
                     DABlocks.SUNROOT_BUTTON.get(),
+
+                    DABlocks.EVERTEAL_LOG.get(),
+                    DABlocks.EVERTEAL_WOOD.get(),
+                    DABlocks.STRIPPED_EVERTEAL_LOG.get(),
+                    DABlocks.STRIPPED_EVERTEAL_WOOD.get(),
+                    DABlocks.EVERTEAL_PLANKS.get(),
+                    DABlocks.EVERTEAL_STAIRS.get(),
+                    DABlocks.EVERTEAL_SLAB.get(),
+                    DABlocks.EVERTEAL_FENCE.get(),
+                    DABlocks.EVERTEAL_FENCE_GATE.get(),
+                    DABlocks.EVERTEAL_DOOR.get(),
+                    DABlocks.EVERTEAL_TRAPDOOR.get(),
+                    DABlocks.EVERTEAL_PRESSURE_PLATE.get(),
+                    DABlocks.EVERTEAL_BUTTON.get(),
             }, event);
 
             addToTab(AetherBlocks.HOLYSTONE_BRICK_WALL.get().asItem(), new Block[]{
@@ -232,6 +246,11 @@ public class DATabs {
                 addToTab(DABlocks.STRIPPED_SUNROOT_LOG.asItem(), DABlocks.STRIPPED_SUNROOT_LOG_WALL.asItem(), event);
                 addToTab(DABlocks.SUNROOT_WOOD.asItem(), DABlocks.SUNROOT_WOOD_WALL.asItem(), event);
                 addToTab(DABlocks.STRIPPED_SUNROOT_WOOD.asItem(), DABlocks.STRIPPED_SUNROOT_WOOD_WALL.asItem(), event);
+
+                addToTab(DABlocks.EVERTEAL_LOG.asItem(), DABlocks.EVERTEAL_LOG_WALL.asItem(), event);
+                addToTab(DABlocks.STRIPPED_EVERTEAL_LOG.asItem(), DABlocks.STRIPPED_EVERTEAL_LOG_WALL.asItem(), event);
+                addToTab(DABlocks.EVERTEAL_WOOD.asItem(), DABlocks.EVERTEAL_WOOD_WALL.asItem(), event);
+                addToTab(DABlocks.STRIPPED_EVERTEAL_WOOD.asItem(), DABlocks.STRIPPED_EVERTEAL_WOOD_WALL.asItem(), event);
             }
         }
 
@@ -262,6 +281,7 @@ public class DATabs {
                     DABlocks.CRUDEROOT_LOG.get(),
                     DABlocks.CONBERRY_LOG.get(),
                     DABlocks.SUNROOT_LOG.get(),
+                    DABlocks.EVERTEAL_LOG.get(),
                     DABlocks.AERWHALE_TOTEM.get(),
                     DABlocks.MOA_TOTEM.get(),
                     DABlocks.ZEPHYR_TOTEM.get(),
@@ -278,6 +298,7 @@ public class DATabs {
                     DABlocks.CRUDEROOT_LEAVES.get(),
                     DABlocks.CONBERRY_LEAVES.get(),
                     DABlocks.SUNROOT_LEAVES.get(),
+                    DABlocks.EVERTEAL_LEAVES.get(),
                     DABlocks.LIGHTCAP_MUSHROOM_BLOCK.get()
             }, event);
 
@@ -290,6 +311,7 @@ public class DATabs {
                     DABlocks.CONBERRY_SAPLING.get(),
                     DABlocks.SUNROOT_SAPLING.get(),
                     DABlocks.SUNROOT_HANGER.get(),
+                    DABlocks.EVERTEAL_SAPLING.get(),
             }, event);
 
             addToTab(AetherBlocks.BERRY_BUSH_STEM.get().asItem(), DAItems.SQUASH_SEEDS.get(), event);
@@ -345,6 +367,8 @@ public class DATabs {
                     DABlocks.CONBERRY_HANGING_SIGN.get(),
                     DABlocks.SUNROOT_SIGN.get(),
                     DABlocks.SUNROOT_HANGING_SIGN.get(),
+                    DABlocks.EVERTEAL_SIGN.get(),
+                    DABlocks.EVERTEAL_HANGING_SIGN.get(),
                     DABlocks.COMBINER.get()
             }, event);
         }
@@ -400,6 +424,8 @@ public class DATabs {
                     DAItems.CONBERRY_CHEST_BOAT.get(),
                     DAItems.SUNROOT_BOAT.get(),
                     DAItems.SUNROOT_CHEST_BOAT.get(),
+                    DAItems.EVERTEAL_BOAT.get(),
+                    DAItems.EVERTEAL_CHEST_BOAT.get(),
             }, event);
 
             addToTab(AetherItems.MUSIC_DISC_SLIDERS_WRATH.get(), new Item[]{

@@ -136,6 +136,22 @@ public class DARecipeData extends AetherRecipeProvider {
         makeBoat(DAItems.SUNROOT_BOAT, DABlocks.SUNROOT_PLANKS.get()).save(consumer);
         makeChestBoat(DAItems.SUNROOT_CHEST_BOAT.get(), DAItems.SUNROOT_BOAT.get()).save(consumer);
 
+        woodFromLogs(consumer, DABlocks.EVERTEAL_WOOD.get(), DABlocks.EVERTEAL_LOG.get());
+        woodFromLogs(consumer, DABlocks.STRIPPED_EVERTEAL_WOOD.get(), DABlocks.STRIPPED_EVERTEAL_LOG.get());
+        planksFromLogs(consumer, DABlocks.EVERTEAL_PLANKS.get(), DATags.Items.CRAFTS_EVERTEAL_PLANKS, 4);
+        stairs(DABlocks.EVERTEAL_STAIRS, DABlocks.EVERTEAL_PLANKS).group("wooden_stairs").save(consumer);
+        slab(DABlocks.EVERTEAL_SLAB.get(), DABlocks.EVERTEAL_PLANKS).group("wooden_slab").save(consumer);
+        fence(DABlocks.EVERTEAL_FENCE, DABlocks.EVERTEAL_PLANKS).save(consumer);
+        fenceGate(DABlocks.EVERTEAL_FENCE_GATE, DABlocks.EVERTEAL_PLANKS).save(consumer);
+        doorBuilder(DABlocks.EVERTEAL_DOOR.get(), Ingredient.of(DABlocks.EVERTEAL_PLANKS.get())).unlockedBy(getHasName(DABlocks.EVERTEAL_PLANKS.get()), has(DABlocks.EVERTEAL_PLANKS.get())).group("wooden_door").save(consumer);
+        trapdoorBuilder(DABlocks.EVERTEAL_TRAPDOOR.get(), Ingredient.of(DABlocks.EVERTEAL_PLANKS.get())).unlockedBy(getHasName(DABlocks.EVERTEAL_PLANKS.get()), has(DABlocks.EVERTEAL_PLANKS.get())).group("wooden_trapdoor").save(consumer);
+        pressurePlateBuilder(RecipeCategory.REDSTONE, DABlocks.EVERTEAL_PRESSURE_PLATE.get(), Ingredient.of(DABlocks.EVERTEAL_PLANKS.get())).unlockedBy(getHasName(DABlocks.EVERTEAL_PLANKS.get()), has(DABlocks.EVERTEAL_PLANKS.get())).group("wooden_pressure_plate").save(consumer);
+        buttonBuilder(DABlocks.EVERTEAL_BUTTON.get(), Ingredient.of(DABlocks.EVERTEAL_PLANKS.get())).unlockedBy(getHasName(DABlocks.EVERTEAL_PLANKS.get()), has(DABlocks.EVERTEAL_PLANKS.get())).group("wooden_button").save(consumer);
+        sign(consumer, DAItems.EVERTEAL_SIGN.get(), DABlocks.EVERTEAL_PLANKS.get());
+        makeHangingSign(consumer, DAItems.EVERTEAL_HANGING_SIGN.get(), DABlocks.STRIPPED_EVERTEAL_LOG.get());
+        makeBoat(DAItems.EVERTEAL_BOAT, DABlocks.EVERTEAL_PLANKS.get()).save(consumer);
+        makeChestBoat(DAItems.EVERTEAL_CHEST_BOAT.get(), DAItems.EVERTEAL_BOAT.get()).save(consumer);
+
         //Mud
         ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, DABlocks.PACKED_AETHER_MUD.get())
                 .requires(DABlocks.AETHER_MUD.get())

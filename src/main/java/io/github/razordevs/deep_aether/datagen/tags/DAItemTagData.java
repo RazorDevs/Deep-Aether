@@ -123,6 +123,13 @@ public class DAItemTagData extends ItemTagsProvider {
                 DABlocks.STRIPPED_SUNROOT_LOG.get().asItem(),
                 DABlocks.STRIPPED_SUNROOT_WOOD.get().asItem()
         );
+        tag(DATags.Items.CRAFTS_EVERTEAL_PLANKS).add(
+                DABlocks.EVERTEAL_LOG.get().asItem(),
+                DABlocks.EVERTEAL_WOOD.get().asItem(),
+                DABlocks.STRIPPED_EVERTEAL_LOG.get().asItem(),
+                DABlocks.STRIPPED_EVERTEAL_WOOD.get().asItem()
+        );
+
 
         // Skyroot & Related
         tag(AetherTags.Items.SKYROOT_STICK_CRAFTING).add(
@@ -130,21 +137,24 @@ public class DAItemTagData extends ItemTagsProvider {
                 DABlocks.YAGROOT_PLANKS.get().asItem(),
                 DABlocks.CRUDEROOT_PLANKS.get().asItem(),
                 DABlocks.CONBERRY_PLANKS.get().asItem(),
-                DABlocks.SUNROOT_PLANKS.get().asItem()
-        );
+                DABlocks.SUNROOT_PLANKS.get().asItem(),
+                DABlocks.EVERTEAL_PLANKS.get().asItem()
+                );
         tag(AetherTags.Items.SKYROOT_TOOL_CRAFTING).add(
                 DABlocks.ROSEROOT_PLANKS.get().asItem(),
                 DABlocks.YAGROOT_PLANKS.get().asItem(),
                 DABlocks.CRUDEROOT_PLANKS.get().asItem(),
                 DABlocks.CONBERRY_PLANKS.get().asItem(),
-                DABlocks.SUNROOT_PLANKS.get().asItem()
+                DABlocks.SUNROOT_PLANKS.get().asItem(),
+                DABlocks.EVERTEAL_PLANKS.get().asItem()
         );
         tag(AetherTags.Items.SKYROOT_REPAIRING).add(
                 DABlocks.ROSEROOT_PLANKS.get().asItem(),
                 DABlocks.YAGROOT_PLANKS.get().asItem(),
                 DABlocks.CRUDEROOT_PLANKS.get().asItem(),
                 DABlocks.CONBERRY_PLANKS.get().asItem(),
-                DABlocks.SUNROOT_PLANKS.get().asItem()
+                DABlocks.SUNROOT_PLANKS.get().asItem(),
+                DABlocks.EVERTEAL_PLANKS.get().asItem()
         );
 
         // Armor Related
@@ -315,14 +325,16 @@ public class DAItemTagData extends ItemTagsProvider {
                 DABlocks.YAGROOT_SIGN.get().asItem(),
                 DABlocks.CRUDEROOT_SIGN.get().asItem(),
                 DABlocks.CONBERRY_SIGN.get().asItem(),
-                DABlocks.SUNROOT_SIGN.get().asItem()
+                DABlocks.SUNROOT_SIGN.get().asItem(),
+                DABlocks.EVERTEAL_SIGN.get().asItem()
         );
         tag(ItemTags.HANGING_SIGNS).add(
                 DAItems.CONBERRY_HANGING_SIGN.get(),
                 DAItems.CRUDEROOT_HANGING_SIGN.get(),
                 DAItems.ROSEROOT_HANGING_SIGN.get(),
                 DAItems.YAGROOT_HANGING_SIGN.get(),
-                DAItems.SUNROOT_HANGING_SIGN.get()
+                DAItems.SUNROOT_HANGING_SIGN.get(),
+                DAItems.EVERTEAL_HANGING_SIGN.get()
         );
 
         // Skyjade Related
@@ -461,11 +473,13 @@ public class DAItemTagData extends ItemTagsProvider {
                 DAItems.CRUDEROOT_BOAT.get(),
                 DAItems.CONBERRY_BOAT.get(),
                 DAItems.SUNROOT_BOAT.get(),
+                DAItems.EVERTEAL_BOAT.get(),
                 DAItems.ROSEROOT_CHEST_BOAT.get(),
                 DAItems.YAGROOT_CHEST_BOAT.get(),
                 DAItems.CRUDEROOT_CHEST_BOAT.get(),
                 DAItems.CONBERRY_CHEST_BOAT.get(),
-                DAItems.SUNROOT_CHEST_BOAT.get()
+                DAItems.SUNROOT_CHEST_BOAT.get(),
+                DAItems.EVERTEAL_CHEST_BOAT.get()
         );
 
         tag(ItemTags.CHEST_BOATS).add(
@@ -473,7 +487,8 @@ public class DAItemTagData extends ItemTagsProvider {
                 DAItems.YAGROOT_CHEST_BOAT.get(),
                 DAItems.CRUDEROOT_CHEST_BOAT.get(),
                 DAItems.CONBERRY_CHEST_BOAT.get(),
-                DAItems.SUNROOT_CHEST_BOAT.get()
+                DAItems.SUNROOT_CHEST_BOAT.get(),
+                DAItems.EVERTEAL_CHEST_BOAT.get()
         );
 
         // Foods & Related

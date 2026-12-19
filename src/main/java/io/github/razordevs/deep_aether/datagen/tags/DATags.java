@@ -19,12 +19,14 @@ public class DATags {
         public static final TagKey<Item> CRUDEROOT_LOGS = tag("cruderoot_logs");
         public static final TagKey<Item> CONBERRY_LOGS = tag("conberry_logs");
         public static final TagKey<Item> SUNROOT_LOGS = tag("sunroot_logs");
+        public static final TagKey<Item> EVERTEAL_LOGS = tag("everteal_logs");
 
         public static final TagKey<Item> CRAFTS_ROSEROOT_PLANKS = tag("crafts_roseroot_planks");
         public static final TagKey<Item> CRAFTS_YAGROOT_PLANKS = tag("crafts_yagroot_planks");
         public static final TagKey<Item> CRAFTS_CRUDEROOT_PLANKS = tag("crafts_cruderoot_planks");
         public static final TagKey<Item> CRAFTS_CONBERRY_PLANKS = tag("crafts_conberry_planks");
         public static final TagKey<Item> CRAFTS_SUNROOT_PLANKS = tag("crafts_sunroot_planks");
+        public static final TagKey<Item> CRAFTS_EVERTEAL_PLANKS = tag("crafts_everteal_planks");
         public static final TagKey<Item> CRAFTS_MOSSY_BLOCKS = tag("crafts_mossy_blocks");
         public static final TagKey<Item> STRATUS_REPAIRING = tag("stratus_repairing");
         public static final TagKey<Item> STRATUS_ARMOR = tag("skyjade_armor");
@@ -53,6 +55,7 @@ public class DATags {
         public static final TagKey<Block> CRUDEROOT_LOGS = tag("cruderoot_logs");
         public static final TagKey<Block> CONBERRY_LOGS = tag("conberry_logs");
         public static final TagKey<Block> SUNROOT_LOGS = tag("sunroot_logs");
+        public static final TagKey<Block> EVERTEAL_LOGS = tag("everteal_logs");
         public static final TagKey<Block> CAN_GOLDEN_VINES_SURVIVE_ON = tag("can_golden_vines_survive_on");
         public static final TagKey<Block> NIMBUS_BLOCKS = tag("nimbus_blocks");
         public static final TagKey<Block> STERLING_AERCLOUD_REPLACEABLE = tag("sterling_aercloud_replaceable");

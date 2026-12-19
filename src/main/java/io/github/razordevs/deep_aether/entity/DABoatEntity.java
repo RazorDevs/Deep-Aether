@@ -68,7 +68,9 @@ public class DABoatEntity extends Boat {
         CONBERRY("conberry", DAItems.CONBERRY_BOAT, DAItems.CONBERRY_CHEST_BOAT),
         CRUDEROOT("cruderoot", DAItems.CRUDEROOT_BOAT, DAItems.CRUDEROOT_CHEST_BOAT),
         YAGROOT("yagroot", DAItems.YAGROOT_BOAT, DAItems.YAGROOT_CHEST_BOAT),
-        SUNROOT("sunroot", DAItems.SUNROOT_BOAT, DAItems.SUNROOT_CHEST_BOAT);
+        SUNROOT("sunroot", DAItems.SUNROOT_BOAT, DAItems.SUNROOT_CHEST_BOAT),
+        EVERTEAL("everteal", DAItems.EVERTEAL_BOAT, DAItems.EVERTEAL_CHEST_BOAT);
+
 
         private final String name;
         private final Supplier<Item> item;

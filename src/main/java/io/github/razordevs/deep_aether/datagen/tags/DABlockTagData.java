@@ -119,20 +119,27 @@ public class DABlockTagData extends BlockTagsProvider {
                 DABlocks.SUNROOT_WOOD.get(),
                 DABlocks.STRIPPED_SUNROOT_LOG.get(),
                 DABlocks.STRIPPED_SUNROOT_WOOD.get());
+        tag(DATags.Blocks.EVERTEAL_LOGS).add(
+                DABlocks.EVERTEAL_LOG.get(),
+                DABlocks.EVERTEAL_WOOD.get(),
+                DABlocks.STRIPPED_EVERTEAL_LOG.get(),
+                DABlocks.STRIPPED_EVERTEAL_WOOD.get());
 
         tag(BlockTags.LOGS).addTags(
                 DATags.Blocks.ROSEROOT_LOGS,
                 DATags.Blocks.YAGROOT_LOGS,
                 DATags.Blocks.CRUDEROOT_LOGS,
                 DATags.Blocks.CONBERRY_LOGS,
-                DATags.Blocks.SUNROOT_LOGS
+                DATags.Blocks.SUNROOT_LOGS,
+                DATags.Blocks.EVERTEAL_LOGS
         );
         tag(BlockTags.LOGS_THAT_BURN).addTags(
                 DATags.Blocks.ROSEROOT_LOGS,
                 DATags.Blocks.YAGROOT_LOGS,
                 DATags.Blocks.CRUDEROOT_LOGS,
                 DATags.Blocks.CONBERRY_LOGS,
-                DATags.Blocks.SUNROOT_LOGS
+                DATags.Blocks.SUNROOT_LOGS,
+                DATags.Blocks.EVERTEAL_LOGS
         );
 
         // Dungeon Blocks
@@ -683,6 +690,29 @@ public class DABlockTagData extends BlockTagsProvider {
                 DABlocks.SUNROOT_HANGING_SIGN.get(),
                 DABlocks.SUNROOT_WALL_HANGING_SIGN.get(),
 
+                DABlocks.EVERTEAL_LOG.get(),
+                DABlocks.EVERTEAL_WOOD.get(),
+                DABlocks.STRIPPED_EVERTEAL_LOG.get(),
+                DABlocks.STRIPPED_EVERTEAL_WOOD.get(),
+                DABlocks.EVERTEAL_PLANKS.get(),
+                DABlocks.EVERTEAL_STAIRS.get(),
+                DABlocks.EVERTEAL_SLAB.get(),
+                DABlocks.EVERTEAL_FENCE.get(),
+                DABlocks.EVERTEAL_FENCE_GATE.get(),
+                DABlocks.EVERTEAL_DOOR.get(),
+                DABlocks.EVERTEAL_TRAPDOOR.get(),
+                DABlocks.EVERTEAL_PRESSURE_PLATE.get(),
+                DABlocks.EVERTEAL_BUTTON.get(),
+                DABlocks.EVERTEAL_WOOD_WALL.get(),
+                DABlocks.STRIPPED_EVERTEAL_WOOD_WALL.get(),
+                DABlocks.EVERTEAL_LOG_WALL.get(),
+                DABlocks.STRIPPED_EVERTEAL_LOG_WALL.get(),
+                DABlocks.EVERTEAL_SAPLING.get(),
+                DABlocks.EVERTEAL_SIGN.get(),
+                DABlocks.EVERTEAL_WALL_SIGN.get(),
+                DABlocks.EVERTEAL_HANGING_SIGN.get(),
+                DABlocks.EVERTEAL_WALL_HANGING_SIGN.get(),
+
                 DABlocks.ROTTEN_ROSEROOT_LOG.get(),
                 DABlocks.YAGROOT_ROOTS.get(),
                 DABlocks.BLUE_SQUASH.get(),
@@ -833,6 +863,10 @@ public class DABlockTagData extends BlockTagsProvider {
                 DABlocks.SUNROOT_WOOD.get(),
                 DABlocks.STRIPPED_SUNROOT_LOG.get(),
                 DABlocks.STRIPPED_SUNROOT_WOOD.get(),
+                DABlocks.EVERTEAL_LOG.get(),
+                DABlocks.EVERTEAL_WOOD.get(),
+                DABlocks.STRIPPED_EVERTEAL_LOG.get(),
+                DABlocks.STRIPPED_EVERTEAL_WOOD.get(),
                 DABlocks.SKYJADE_ORE.get(),
                 DABlocks.RAW_CLORITE.get(),
                 DABlocks.ASETERITE.get()
@@ -842,7 +876,8 @@ public class DABlockTagData extends BlockTagsProvider {
                 DATags.Blocks.YAGROOT_LOGS,
                 DATags.Blocks.CRUDEROOT_LOGS,
                 DATags.Blocks.CONBERRY_LOGS,
-                DATags.Blocks.SUNROOT_LOGS
+                DATags.Blocks.SUNROOT_LOGS,
+                DATags.Blocks.EVERTEAL_LOGS
         );
         tag(BlockTags.CLIMBABLE).add(
                 DABlocks.YAGROOT_VINE.get(),

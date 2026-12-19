@@ -19,7 +19,7 @@ public class DATrimMaterials {
     public static final ResourceKey<TrimMaterial> STORMFORGED = createKey("stormforged");
 
     private static ResourceKey<TrimMaterial> createKey(String name) {
-        return ResourceKey.create(Registries.TRIM_MATERIAL, DeepAether.getResource(name));
+        return ResourceKey.create(Registries.TRIM_MATERIAL, DeepAether.get(name));
     }
 
     public static void bootstrap(BootstrapContext<TrimMaterial> context) {

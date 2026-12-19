@@ -94,7 +94,7 @@ public class EOTSSegment extends FlyingMob implements Enemy {
         if (attackDamage != null) {
             double difference = attackDamage.getBaseValue() * DeepAetherConfig.COMMON.eots_damage_multiplier.get() - attackDamage.getBaseValue();
             attackDamage.addTransientModifier(
-                    new AttributeModifier(DeepAether.getResource("attack_damage_multiplier"), difference, AttributeModifier.Operation.ADD_VALUE)
+                    new AttributeModifier(DeepAether.get("attack_damage_multiplier"), difference, AttributeModifier.Operation.ADD_VALUE)
             );
         }
     }

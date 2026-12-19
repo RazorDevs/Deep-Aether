@@ -340,7 +340,7 @@ public class DeepAether {
 		event.addRepositorySource(consumer -> consumer.accept(pack));
 	}
 
-	public static ResourceLocation getResource(String resourceName) {
+	public static ResourceLocation get(String resourceName) {
 		return ResourceLocation.fromNamespaceAndPath(DeepAether.MODID, resourceName);
 	}
 }
