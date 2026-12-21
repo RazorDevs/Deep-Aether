@@ -45,6 +45,7 @@ public class DAItemTagData extends ItemTagsProvider {
         this.copy(DATags.Blocks.CRUDEROOT_LOGS, DATags.Items.CRUDEROOT_LOGS);
         this.copy(DATags.Blocks.CONBERRY_LOGS, DATags.Items.CONBERRY_LOGS);
         this.copy(DATags.Blocks.SUNROOT_LOGS, DATags.Items.SUNROOT_LOGS);
+        this.copy(DATags.Blocks.EVERTEAL_LOGS, DATags.Items.EVERTEAL_LOGS);
         this.copy(DATags.Blocks.NIMBUS_BLOCKS, DATags.Items.NIMBUS_BLOCKS);
         this.copy(AetherTags.Blocks.AERCLOUDS, AetherTags.Items.AERCLOUDS);
         this.copy(Tags.Blocks.CHAINS, Tags.Items.CHAINS);

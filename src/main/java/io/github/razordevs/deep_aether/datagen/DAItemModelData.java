@@ -412,7 +412,8 @@ public class DAItemModelData extends AetherItemModelProvider {
         this.itemBlock(DADatagenUtils.fetchBlock(woodset + "_pressure_plate"));
         this.itemWallBlock(DADatagenUtils.fetchBlock(woodset + "_wall"), DADatagenUtils.fetchBlock(woodset + "_log"));
         this.itemWallBlock(DADatagenUtils.fetchBlock("stripped_" + woodset + "_wall"), DADatagenUtils.fetchBlock("stripped_" + woodset + "_log"));
-        this.itemBlockFlat(DADatagenUtils.fetchBlock(woodset + "_sapling"));
+        if(!woodset.equals("everteal"))
+            this.itemBlockFlat(DADatagenUtils.fetchBlock(woodset + "_sapling"));
         this.itemBlock(DADatagenUtils.fetchBlock(woodset + "_leaves"));
         this.item(DADatagenUtils.fetchItem(woodset + "_sign"));
         this.item(DADatagenUtils.fetchItem(woodset + "_hanging_sign"));

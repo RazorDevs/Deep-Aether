@@ -37,6 +37,7 @@ public class DADataMapData extends DataMapProvider {
         this.addCompost(compostables, DABlocks.CONBERRY_SAPLING.get().asItem(), 0.3F);
         this.addCompost(compostables, DABlocks.SUNROOT_LEAVES.get().asItem(), 0.3F);
         this.addCompost(compostables, DABlocks.SUNROOT_SAPLING.get().asItem(), 0.3F);
+        this.addCompost(compostables, DABlocks.EVERTEAL_SAPLING.get().asItem(), 0.3F);
         this.addCompost(compostables, DABlocks.YAGROOT_ROOTS.get().asItem(), 0.3F);
         this.addCompost(compostables, DABlocks.YAGROOT_VINE.get().asItem(), 0.3F);
         this.addCompost(compostables, DABlocks.GLOWING_SPORES.get().asItem(), 0.3F);

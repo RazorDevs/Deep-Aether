@@ -106,6 +106,8 @@ public class DABlockLoot extends AetherBlockLootSubProvider {
         this.dropSelf(DABlocks.SUNROOT_HANGER.get());
 
         this.woodset("everteal");
+        this.dropNone(DABlocks.EVERTEAL_BRANCH_LARGE.get());
+        this.dropNone(DABlocks.EVERTEAL_BRANCH_SMALL.get());
 
         //Totems
         this.dropSelf(DABlocks.MOA_TOTEM.get());
@@ -349,6 +351,8 @@ public class DABlockLoot extends AetherBlockLootSubProvider {
         this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_pressure_plate"));
         this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_wall"));
         this.dropSelf(DADatagenUtils.fetchBlock("stripped_" + woodset + "_wall"));
+        this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_log_wall"));
+        this.dropSelf(DADatagenUtils.fetchBlock("stripped_" + woodset + "_log_wall"));
         this.dropSelf(DADatagenUtils.fetchBlock(woodset + "_sapling"));
         this.dropPottedContents(DADatagenUtils.fetchBlock("potted_" + woodset + "_sapling"));
         this.add(DADatagenUtils.fetchBlock(woodset + "_leaves"), (leaves) -> droppingWithChancesAndSkyrootSticks(leaves, DADatagenUtils.fetchBlock(woodset + "_sapling"), BlockLootAccessor.aether$getNormalLeavesSaplingChances()));

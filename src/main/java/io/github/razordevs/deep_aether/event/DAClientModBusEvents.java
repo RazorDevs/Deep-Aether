@@ -26,7 +26,6 @@ import io.github.razordevs.deep_aether.init.DAMobEffects;
 import io.github.razordevs.deep_aether.init.DAParticles;
 import io.github.razordevs.deep_aether.init.DAWoodTypes;
 import io.github.razordevs.deep_aether.item.component.DADataComponentTypes;
-import io.github.razordevs.deep_aether.item.component.DungeonTrackerPos;
 import io.github.razordevs.deep_aether.item.component.MoaFodder;
 import io.github.razordevs.deep_aether.networking.attachment.DAAttachments;
 import io.github.razordevs.deep_aether.networking.attachment.DAPlayerAttachment;
@@ -45,7 +44,6 @@ import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.renderer.item.ItemPropertyFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.GlobalPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
@@ -98,6 +96,7 @@ public class DAClientModBusEvents {
             Sheets.addWoodType(DAWoodTypes.YAGROOT);
             Sheets.addWoodType(DAWoodTypes.CONBERRY);
             Sheets.addWoodType(DAWoodTypes.SUNROOT);
+            Sheets.addWoodType(DAWoodTypes.EVERTEAL);
 
             registerItemModelPredicates();
             Moa.registerJumpOverlayTextureOverride(ResourceLocation.fromNamespaceAndPath(DeepAether.MODID, "effect_extra_jumps"),

@@ -312,6 +312,8 @@ public class DATabs {
                     DABlocks.SUNROOT_SAPLING.get(),
                     DABlocks.SUNROOT_HANGER.get(),
                     DABlocks.EVERTEAL_SAPLING.get(),
+                    DABlocks.EVERTEAL_BRANCH_SMALL.get(),
+                    DABlocks.EVERTEAL_BRANCH_LARGE.get(),
             }, event);
 
             addToTab(AetherBlocks.BERRY_BUSH_STEM.get().asItem(), DAItems.SQUASH_SEEDS.get(), event);

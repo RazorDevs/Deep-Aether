@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "deep_aether:block/everteal_sapling_bottom"
+    },
+    "half=upper": {
+      "model": "deep_aether:block/everteal_sapling_top"
+    }
+  }
+}

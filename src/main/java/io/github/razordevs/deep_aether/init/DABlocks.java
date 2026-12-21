@@ -124,7 +124,7 @@ public class DABlocks {
 	public static final DeferredBlock<Block> YAGROOT_DOOR = registerBlock("yagroot_door", () ->  new DoorBlock(DAWoodTypes.YAGROOT_BLOCK_SET, Block.Properties.ofFullCopy(Blocks.OAK_DOOR)));
 	public static final DeferredBlock<Block> YAGROOT_TRAPDOOR = registerBlock("yagroot_trapdoor", () -> new TrapDoorBlock(DAWoodTypes.YAGROOT_BLOCK_SET, Block.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR)));
 	public static final DeferredBlock<Block> YAGROOT_LEAVES = registerBlock("yagroot_leaves", () -> new AetherDoubleDropsLeaves(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
-	public static final DeferredBlock<Block> YAGROOT_SAPLING = registerBlock("yagroot_sapling", () -> new SaplingBlock(DATreeGrower.YAGROOT, BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_PROPAGULE)));
+	public static final DeferredBlock<Block> YAGROOT_SAPLING = registerBlock("yagroot_sapling", () -> new SaplingBlock(DATreeGrower.YAGROOT, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
 	public static final DeferredBlock<Block> YAGROOT_ROOTS = registerBlock(300, "yagroot_roots", () -> new YagrootRootBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(0.7F).sound(SoundType.MANGROVE_ROOTS).noOcclusion()));
 	public static final DeferredBlock<Block> MUDDY_YAGROOT_ROOTS = registerBlock("muddy_yagroot_roots", () -> new DADoubleDropRotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(0.7F).sound(SoundType.MUDDY_MANGROVE_ROOTS)));
 	public static final DeferredBlock<Block> YAGROOT_WALL_SIGN = BLOCKS.register("yagroot_wall_sign", () -> new DAWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN), DAWoodTypes.YAGROOT));
@@ -175,7 +175,7 @@ public class DABlocks {
 	public static final DeferredBlock<Block> CONBERRY_DOOR = registerBlock("conberry_door", () ->  new DoorBlock(DAWoodTypes.CONBERRY_BLOCK_SET, Block.Properties.ofFullCopy(Blocks.OAK_DOOR)));
 	public static final DeferredBlock<Block> CONBERRY_TRAPDOOR = registerBlock("conberry_trapdoor", () -> new TrapDoorBlock(DAWoodTypes.CONBERRY_BLOCK_SET, Block.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR)));
 	public static final DeferredBlock<Block> CONBERRY_LEAVES = registerBlock("conberry_leaves", () -> new AetherDoubleDropsLeaves(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
-	public static final DeferredBlock<Block> CONBERRY_SAPLING = registerBlock("conberry_sapling", () -> new SaplingBlock(DATreeGrower.CONBERRY, BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_PROPAGULE)));
+	public static final DeferredBlock<Block> CONBERRY_SAPLING = registerBlock("conberry_sapling", () -> new SaplingBlock(DATreeGrower.CONBERRY, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
 	public static final DeferredBlock<Block> CONBERRY_WALL_SIGN = BLOCKS.register("conberry_wall_sign", () -> new DAWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN), DAWoodTypes.CONBERRY));
 	public static final DeferredBlock<Block> CONBERRY_SIGN = BLOCKS.register("conberry_sign", () -> new DASignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN), DAWoodTypes.CONBERRY));
 
@@ -199,7 +199,7 @@ public class DABlocks {
 	public static final DeferredBlock<Block> SUNROOT_DOOR = registerBlock("sunroot_door", () ->  new DoorBlock(DAWoodTypes.SUNROOT_BLOCK_SET, Block.Properties.ofFullCopy(Blocks.OAK_DOOR)));
 	public static final DeferredBlock<Block> SUNROOT_TRAPDOOR = registerBlock("sunroot_trapdoor", () -> new TrapDoorBlock(DAWoodTypes.SUNROOT_BLOCK_SET, Block.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR)));
 	public static final DeferredBlock<Block> SUNROOT_LEAVES = registerBlock("sunroot_leaves", () -> new AetherDoubleDropsLeaves(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
-	public static final DeferredBlock<Block> SUNROOT_SAPLING = registerBlock("sunroot_sapling", () -> new SaplingBlock(DATreeGrower.SUNROOT, BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_PROPAGULE)));
+	public static final DeferredBlock<Block> SUNROOT_SAPLING = registerBlock("sunroot_sapling", () -> new SaplingBlock(DATreeGrower.SUNROOT, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
 	public static final DeferredBlock<Block> SUNROOT_WALL_SIGN = BLOCKS.register("sunroot_wall_sign", () -> new DAWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN), DAWoodTypes.SUNROOT));
 	public static final DeferredBlock<Block> SUNROOT_SIGN = BLOCKS.register("sunroot_sign", () -> new DASignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN), DAWoodTypes.SUNROOT));
 
@@ -223,7 +223,7 @@ public class DABlocks {
     public static final DeferredBlock<Block> EVERTEAL_DOOR = registerBlock("everteal_door", () ->  new DoorBlock(DAWoodTypes.EVERTEAL_BLOCK_SET, Block.Properties.ofFullCopy(Blocks.OAK_DOOR)));
     public static final DeferredBlock<Block> EVERTEAL_TRAPDOOR = registerBlock("everteal_trapdoor", () -> new TrapDoorBlock(DAWoodTypes.EVERTEAL_BLOCK_SET, Block.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR)));
     public static final DeferredBlock<Block> EVERTEAL_LEAVES = registerBlock("everteal_leaves", () -> new AetherDoubleDropsLeaves(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
-    public static final DeferredBlock<Block> EVERTEAL_SAPLING = registerBlock("everteal_sapling", () -> new SaplingBlock(DATreeGrower.EVERTEAL, BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_PROPAGULE)));
+    public static final DeferredBlock<Block> EVERTEAL_SAPLING = registerBlock("everteal_sapling", () -> new DoubleSaplingBlock(DATreeGrower.EVERTEAL, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
     public static final DeferredBlock<Block> EVERTEAL_WALL_SIGN = BLOCKS.register("everteal_wall_sign", () -> new DAWallSignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN), DAWoodTypes.EVERTEAL));
     public static final DeferredBlock<Block> EVERTEAL_SIGN = BLOCKS.register("everteal_sign", () -> new DASignBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN), DAWoodTypes.EVERTEAL));
 
@@ -253,7 +253,7 @@ public class DABlocks {
 	public static final DeferredBlock<Block> POLISHED_ASETERITE_SLAB = registerBlock("polished_aseterite_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SMOOTH_STONE)));
 	public static final DeferredBlock<Block> POLISHED_ASETERITE_WALL = registerBlock("polished_aseterite_wall", () -> new WallBlock(BlockBehaviour.Properties.of().strength(5f).requiresCorrectToolForDrops()));
 
-	public static final DeferredBlock<Block> ASETERITE_BRICKS= registerBlock("aseterite_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS)));
+	public static final DeferredBlock<Block> ASETERITE_BRICKS = registerBlock("aseterite_bricks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS)));
 	public static final DeferredBlock<Block> ASETERITE_BRICKS_STAIRS = registerBlock("aseterite_bricks_stairs", () -> new StairBlock(DABlocks.ASETERITE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS)));
 	public static final DeferredBlock<Block> ASETERITE_BRICKS_SLAB = registerBlock("aseterite_bricks_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS)));
 	public static final DeferredBlock<Block> ASETERITE_BRICKS_WALL = registerBlock("aseterite_bricks_wall", () -> new WallBlock(BlockBehaviour.Properties.of().strength(5f).requiresCorrectToolForDrops()));
@@ -758,7 +758,7 @@ public class DABlocks {
 		public static final ResourceKey<Block> ATTACHED_SQUASH_STEM = createKey("attached_squash_stem");
 
 		private static ResourceKey<Block> createKey(String pId) {
-			return ResourceKey.create(Registries.BLOCK, DeepAether.get( pId));
+			return ResourceKey.create(Registries.BLOCK, DeepAether.get(pId));
 		}
 	}
 
@@ -766,7 +766,7 @@ public class DABlocks {
 		public static final ResourceKey<Item> SQUASH_SEEDS = createKey("squash_seeds");
 
 		private static ResourceKey<Item> createKey(String pId) {
-			return ResourceKey.create(Registries.ITEM, DeepAether.get( pId));
+			return ResourceKey.create(Registries.ITEM, DeepAether.get(pId));
 		}
 	}
 }

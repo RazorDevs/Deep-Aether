@@ -507,7 +507,8 @@ public class DABlockTagData extends BlockTagsProvider {
                 DABlocks.YAGROOT_SAPLING.get(),
                 DABlocks.CONBERRY_SAPLING.get(),
                 DABlocks.CRUDEROOT_SAPLING.get(),
-                DABlocks.SUNROOT_SAPLING.get()
+                DABlocks.SUNROOT_SAPLING.get(),
+                DABlocks.EVERTEAL_SAPLING.get()
         );
 
         // Flowers

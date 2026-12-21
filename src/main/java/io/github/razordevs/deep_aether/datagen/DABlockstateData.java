@@ -352,7 +352,8 @@ public class DABlockstateData extends AetherBlockStateProvider {
         this.pressurePlateBlock((PressurePlateBlock) fetchBlock(woodType + "_pressure_plate"), this.texture(this.name(fetchBlock(woodType + "_planks"))));
         this.wallBlock((WallBlock) fetchBlock(woodType + "_wall"), fetchBlock(woodType + "_log"));
         this.wallBlock((WallBlock) fetchBlock("stripped_" + woodType + "_wall"), fetchBlock("stripped_" + woodType + "_log"));
-        this.saplingBlock(fetchBlock(woodType + "_sapling"));
+        if(!woodType.equals("everteal"))
+            this.saplingBlock(fetchBlock(woodType + "_sapling"));
         this.pottedPlant(fetchBlock("potted_"+ woodType + "_sapling"), fetchBlock(woodType + "_sapling"));
         this.block(fetchBlock(woodType + "_leaves"));
         this.signBlock((StandingSignBlock) fetchBlock(woodType + "_sign"), (WallSignBlock) fetchBlock(woodType + "_wall_sign"), this.texture(this.name(fetchBlock(woodType + "_planks"))));

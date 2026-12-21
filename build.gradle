@@ -62,7 +62,7 @@ neoForge {
 
         data {
             data()
-            programArguments.addAll '--mod', mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing', file('src/generated/resources/').getAbsolutePath(), '--existing-mod', 'nitrogen_internals', '--existing-mod', 'cumulus_menus', '--existing-mod', 'aether'
+            programArguments.addAll '--mod', mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing', file('src/generated/resources/').getAbsolutePath(), '--existing-mod', 'nitrogen_internals', '--existing-mod', 'cumulus_menus', '--existing-mod', 'aether', '--existing-mod', 'aether_beyond_parity'
         }
     }
 
@@ -118,7 +118,8 @@ dependencies {
     compileOnly "curse.maven:aether-protect-your-moa-1016303:6040716"
     compileOnly "curse.maven:aether-emissivity-916028:6392126"
     compileOnly "curse.maven:aether-treasure-reforging-1016302:6040710"
-    compileOnly "com.aetherteam.beyondparity:aether_beyond_parity:${project.aether_beyond_parity_version}"
+    implementation "com.aetherteam.beyondparity:aether_beyond_parity:${project.aether_beyond_parity_version}"
+
     //implementation "com.aetherteam.genesis:aether-genesis:${project.aether_genesis_version}"
 
     compileOnly "com.aetherteam.genesis:aether_genesis:1.21.1-0.0.1-neoforge"
