@@ -17,9 +17,9 @@ public class RoserootFoliagePlacer extends FoliagePlacer {
             .forGetter((foliagePlacer) -> foliagePlacer.trunkHeight)).apply(p2, RoserootFoliagePlacer::new));
     private final IntProvider trunkHeight;
 
-    public RoserootFoliagePlacer(IntProvider intProvider, IntProvider intProvider1, IntProvider intProvider2) {
-        super(intProvider, intProvider1);
-        this.trunkHeight = intProvider2;
+    public RoserootFoliagePlacer(IntProvider radius, IntProvider offset, IntProvider trunkHeight) {
+        super(radius, offset);
+        this.trunkHeight = trunkHeight;
     }
 
     protected FoliagePlacerType<?> type() {

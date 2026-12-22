@@ -55,6 +55,6 @@ public final class DATreeGrower {
     public static final TreeGrower EVERTEAL = new TreeGrower(
             "everteal",
             Optional.empty(),
-            Optional.of(DAConfiguredFeatures.SUNROOT_TREE),
+            Optional.of(DAConfiguredFeatures.EVERTEAL_TREE),
             Optional.empty());
 }

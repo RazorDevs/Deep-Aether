@@ -73,6 +73,7 @@ import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlac
 import net.minecraft.world.level.levelgen.feature.foliageplacers.CherryFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.MegaJungleFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.RandomSpreadFoliagePlacer;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.SpruceFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.rootplacers.AboveRootPlacement;
 import net.minecraft.world.level.levelgen.feature.rootplacers.MangroveRootPlacement;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
@@ -358,12 +359,12 @@ public class DAConfiguredFeatures {
 
         register(context, EVERTEAL_TREE, Feature.TREE,
                 new TreeConfiguration.TreeConfigurationBuilder(
-                        BlockStateProvider.simple(DAFeatureStates.SUNROOT_LOG),
-                        new SunrootTunkPlacer(4, 6, 3),
-                        BlockStateProvider.simple(DAFeatureStates.SUNROOT_LEAVES),
-                        new RandomSpreadFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), ConstantInt.of(2), 100),
+                        BlockStateProvider.simple(DAFeatureStates.EVERTEAL_LOG),
+                        new StraightTrunkPlacer(9,10,0),
+                        BlockStateProvider.simple(DAFeatureStates.EVERTEAL_LEAVES),
+                        new SpruceFoliagePlacer(UniformInt.of(2, 3), UniformInt.of(0, 2), UniformInt.of(1, 2)),
                         new TwoLayersFeatureSize(2, 1, 4)
-                ).decorators(List.of(new SunrootHangerDecorator(0.2f))).ignoreVines().build());
+                ).ignoreVines().build());
 
 
         register(context, GOLDEN_GRASS_PATCH, Feature.FLOWER,
