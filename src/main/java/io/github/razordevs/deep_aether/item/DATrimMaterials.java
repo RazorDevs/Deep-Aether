@@ -18,8 +18,8 @@ import java.util.Map;
 public class DATrimMaterials {
     public static final ResourceKey<TrimMaterial> STORMFORGED = createKey("stormforged");
 
-    private static ResourceKey<TrimMaterial> createKey(String name) {
-        return ResourceKey.create(Registries.TRIM_MATERIAL, DeepAether.get(name));
+    private static ResourceKey<TrimMaterial> createKey(String id) {
+        return ResourceKey.create(Registries.TRIM_MATERIAL, DeepAether.get(id));
     }
 
     public static void bootstrap(BootstrapContext<TrimMaterial> context) {
