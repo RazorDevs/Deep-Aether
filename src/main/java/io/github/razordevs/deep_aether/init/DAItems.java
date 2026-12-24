@@ -28,6 +28,7 @@ import io.github.razordevs.deep_aether.item.gear.other.FloatyScarfItem;
 import io.github.razordevs.deep_aether.item.gear.other.MedalOfHonor;
 import io.github.razordevs.deep_aether.item.gear.other.SliderEye;
 import io.github.razordevs.deep_aether.item.gear.other.SpookyRing;
+import io.github.razordevs.deep_aether.item.gear.other.WatcherShieldItem;
 import io.github.razordevs.deep_aether.item.gear.skyjade.SkyjadeArmorItem;
 import io.github.razordevs.deep_aether.item.gear.skyjade.SkyjadeGlovesItem;
 import io.github.razordevs.deep_aether.item.gear.skyjade.SkyjadeHelmetItem;
@@ -124,6 +125,8 @@ public class DAItems {
 			DAItems.STRATUS_UPGRADE_BASE_SLOT_DESCRIPTION, DAItems.STRATUS_UPGRADE_ADDITIONS_SLOT_DESCRIPTION,
 			SmithingTemplateItem.createNetheriteUpgradeIconList(),  SmithingTemplateItem.createNetheriteUpgradeMaterialList())
 	);
+
+    public static final DeferredItem<Item> WATCHER_SHIELD = ITEMS.register("watcher_shield", () -> new WatcherShieldItem(new Item.Properties().durability(384).rarity(AetherItems.AETHER_LOOT)));
 
 	//BRASS LOOT
 	public static final DeferredItem<Item> BRASS_DUNGEON_KEY = ITEMS.register("brass_dungeon_key", () -> new Item(new Item.Properties().stacksTo(1).rarity(AetherItems.AETHER_LOOT).fireResistant().component(AetherDataComponents.DUNGEON_KIND, new DungeonKind(DeepAether.get( "brass")))));

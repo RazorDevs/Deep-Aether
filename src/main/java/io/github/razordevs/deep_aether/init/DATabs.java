@@ -482,6 +482,7 @@ public class DATabs {
             addToTab(AetherItems.SWET_CAPE.get(), DAItems.CLOUD_CAPE.get(), event);
 
             addToTab(AetherItems.SHIELD_OF_REPULSION.get(), new Item[]{
+                    DAItems.WATCHER_SHIELD.get(),
                     DAItems.SLIDER_EYE.get(),
                     DAItems.MEDAL_OF_HONOR.get(),
                     DAItems.SUN_CORE.get(),

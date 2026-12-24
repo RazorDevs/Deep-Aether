@@ -312,8 +312,9 @@ public class DAItemTagData extends ItemTagsProvider {
                 DAItems.STRATUS_RING.get(),
                 DAItems.WIND_SHIELD.get(),
                 DAItems.SLIDER_EYE.get(),
-                DAItems.AFTERBURNER.get()
-        );
+                DAItems.AFTERBURNER.get(),
+                DAItems.WATCHER_SHIELD.get()
+                );
 
         // Blocks >> Items
         tag(DATags.Items.CRAFTS_MOSSY_BLOCKS).add(

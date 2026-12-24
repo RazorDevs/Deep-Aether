@@ -14,10 +14,12 @@ import io.github.razordevs.deep_aether.init.DAItems;
 import io.github.razordevs.deep_aether.init.DAMobEffects;
 import io.github.razordevs.deep_aether.item.gear.DAEquipmentUtil;
 import io.github.razordevs.deep_aether.item.gear.other.FloatyScarfItem;
+import io.github.razordevs.deep_aether.item.gear.other.WatcherShieldItem;
 import io.github.razordevs.deep_aether.item.gear.skyjade.SkyjadeWeapon;
 import io.github.razordevs.deep_aether.networking.attachment.DAAttachments;
 import io.github.razordevs.deep_aether.networking.attachment.DAPlayerAttachment;
 import io.wispforest.accessories.api.slot.SlotEntryReference;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -40,6 +42,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.WaterloggedTransparentBlock;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -58,11 +62,51 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @EventBusSubscriber(modid = DeepAether.MODID)
 public class DAGeneralEvents {
+    private static final Map<UUID, ArrayList<BlockPos>> lastLightPos = new HashMap<>();
+
+    @SubscribeEvent
+    public static void onLivingTick(EntityTickEvent.Post event) {
+        AtomicBoolean flag = new AtomicBoolean(false);
+        if(!(event.getEntity() instanceof LivingEntity livingEntity)) return;
+        livingEntity.getHandSlots().forEach(slot -> {
+            if(slot.getItem() instanceof WatcherShieldItem && livingEntity.isUsingItem()) {
+                flag.set(true);
+            } else {
+                flag.set(false);
+            }
+        });
+        var level = livingEntity.level();
+        var initialState = level.getBlockState(livingEntity.blockPosition());
+
+        if(flag.get() && level.getBlockState(livingEntity.blockPosition()).isAir() || level.getBlockState(livingEntity.blockPosition()).is(Blocks.WATER)) {
+            event.getEntity().level().setBlock(livingEntity.blockPosition(),
+                    Blocks.LIGHT.defaultBlockState().setValue(WaterloggedTransparentBlock.WATERLOGGED, level.getBlockState(livingEntity.blockPosition()).is(Blocks.WATER)),
+                    3);
+            if (lastLightPos.get(livingEntity.getUUID()) != null)
+                lastLightPos.get(livingEntity.getUUID()).add(livingEntity.blockPosition());
+            else {
+                ArrayList<BlockPos> list = new ArrayList<>();
+                list.add(livingEntity.blockPosition());
+                lastLightPos.put(livingEntity.getUUID(), list);
+            }
+        }
+
+        if(lastLightPos.get(livingEntity.getUUID()) != null) {
+            List<BlockPos> posSet = lastLightPos.get(livingEntity.getUUID());
+            for(var lastPos : posSet) {
+                if (lastPos != null && lastPos != livingEntity.blockPosition() && !flag.get()) {
+                    livingEntity.level().setBlock(lastPos, initialState, 3);
+                }
+            }
+        }
+    }
 
     @SubscribeEvent
     public static void onEntityJoin(EntityJoinLevelEvent event) {
@@ -132,7 +176,6 @@ public class DAGeneralEvents {
             }
         }
     }
-
 
     @SubscribeEvent
     public static void applyValkyrieValorRes(LivingDamageEvent.Pre event) {
