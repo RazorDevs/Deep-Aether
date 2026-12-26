@@ -5,7 +5,7 @@ import com.mojang.datafixers.util.Pair;
 import io.github.razordevs.deep_aether.DeepAether;
 import io.github.razordevs.deep_aether.DeepAetherConfig;
 import io.github.razordevs.deep_aether.item.component.DADataComponentTypes;
-import io.github.razordevs.deep_aether.util.StructureUtil;
+import io.github.razordevs.deep_aether.util.DAStructureUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -68,13 +68,13 @@ public class DungeonCompass extends Item {
         var dungeon = stack.get(DADataComponentTypes.DUNGEON);
         if (dungeon == null) return;
 
-        var dungeonName = StructureUtil.getDungeonAetherLocation(dungeon);
+        var dungeonName = DAStructureUtils.getDungeonAetherLocation(dungeon);
 
         player.displayClientMessage(Component.translatable("deep_aether.structure.locating", dungeonName).withStyle(ChatFormatting.YELLOW), true);
         Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         HolderSet<Structure> featureHolderSet = registry.getHolder(dungeon).map(HolderSet::direct).orElse(null);
         if (featureHolderSet != null) {
-            Pair<BlockPos, Holder<Structure>> pair = StructureUtil.findNearestMapStructure(level,
+            Pair<BlockPos, Holder<Structure>> pair = DAStructureUtils.findNearestMapStructure(level,
                     featureHolderSet, player.blockPosition(), 100, false);
             bindPosition(stack, player, pair, dungeonName);
         }
@@ -105,7 +105,7 @@ public class DungeonCompass extends Item {
 
         if (stack.has(DADataComponentTypes.DUNGEON)) {
             final ResourceLocation structureLocation = stack.get(DADataComponentTypes.DUNGEON);
-            Component dungeonName = StructureUtil.getDungeonAetherLocation(structureLocation);
+            Component dungeonName = DAStructureUtils.getDungeonAetherLocation(structureLocation);
             tooltip.add(dungeonName.copy().withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
 
             if(!level.dimension().equals(AetherDimensions.AETHER_LEVEL)){

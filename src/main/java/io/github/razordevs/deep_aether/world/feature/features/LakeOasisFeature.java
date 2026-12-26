@@ -2,7 +2,9 @@ package io.github.razordevs.deep_aether.world.feature.features;
 
 import com.aetherteam.aether.block.AetherBlocks;
 import com.mojang.serialization.Codec;
+import io.github.razordevs.deep_aether.DeepAether;
 import io.github.razordevs.deep_aether.init.DABlocks;
+import io.github.razordevs.deep_aether.util.DAStructureUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
@@ -32,11 +34,12 @@ public class LakeOasisFeature extends Feature<NoneFeatureConfiguration> {
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
         LevelAccessor world = ctx.level();
+        var level = ctx.level().getLevel();
         var rand = world.getRandom();
         BlockPos topPlane = ctx.origin().above(10 + rand.nextInt(Y_THRESHOLD));
 
         int rx = 12 + rand.nextInt(6);
-        int ry = 7 + rand.nextInt(3);
+        int ry = 10 + rand.nextInt(3);
         int rz = 12 + rand.nextInt(6);
 
         int ox = rand.nextInt(6) - 3;
@@ -47,6 +50,9 @@ public class LakeOasisFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos lobeTopCenter = topPlane.offset(ox, 0, oz);
         generateIsland(world, lobeTopCenter, rx, ry, rz, noise);
         decorateTop(world, lobeTopCenter, rx, rz, world.getRandom());
+
+        var wellPos = lobeTopCenter.offset(0, -7, 0);
+        DAStructureUtils.generateStructure(level, wellPos, DeepAether.get("wells/well_" + (rand.nextInt(3) + 1)));
         return true;
     }
 
