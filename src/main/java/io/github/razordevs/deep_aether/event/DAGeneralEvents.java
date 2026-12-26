@@ -65,11 +65,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 @EventBusSubscriber(modid = DeepAether.MODID)
 public class DAGeneralEvents {
-    private static final Map<UUID, ArrayList<BlockPos>> lastLightPos = new HashMap<>();
+    private static final Map<UUID, CopyOnWriteArrayList<BlockPos>> lastLightPos = new ConcurrentHashMap<>();
 
     @SubscribeEvent
     public static void onLivingTick(EntityTickEvent.Post event) {
@@ -78,21 +80,19 @@ public class DAGeneralEvents {
         livingEntity.getHandSlots().forEach(slot -> {
             if(slot.getItem() instanceof WatcherShieldItem && livingEntity.isUsingItem()) {
                 flag.set(true);
-            } else {
-                flag.set(false);
             }
         });
         var level = livingEntity.level();
         var initialState = level.getBlockState(livingEntity.blockPosition());
 
-        if(flag.get() && level.getBlockState(livingEntity.blockPosition()).isAir() || level.getBlockState(livingEntity.blockPosition()).is(Blocks.WATER)) {
+        if(flag.get() && (level.getBlockState(livingEntity.blockPosition()).isAir() || level.getBlockState(livingEntity.blockPosition()).is(Blocks.WATER))) {
             event.getEntity().level().setBlock(livingEntity.blockPosition(),
                     Blocks.LIGHT.defaultBlockState().setValue(WaterloggedTransparentBlock.WATERLOGGED, level.getBlockState(livingEntity.blockPosition()).is(Blocks.WATER)),
                     3);
             if (lastLightPos.get(livingEntity.getUUID()) != null)
                 lastLightPos.get(livingEntity.getUUID()).add(livingEntity.blockPosition());
             else {
-                ArrayList<BlockPos> list = new ArrayList<>();
+                var list = new CopyOnWriteArrayList<BlockPos>();
                 list.add(livingEntity.blockPosition());
                 lastLightPos.put(livingEntity.getUUID(), list);
             }
@@ -100,10 +100,13 @@ public class DAGeneralEvents {
 
         if(lastLightPos.get(livingEntity.getUUID()) != null) {
             List<BlockPos> posSet = lastLightPos.get(livingEntity.getUUID());
-            for(var lastPos : posSet) {
-                if (lastPos != null && lastPos != livingEntity.blockPosition() && !flag.get()) {
-                    livingEntity.level().setBlock(lastPos, initialState, 3);
-                }
+            var filtered = posSet.stream()
+                    .filter(pos -> pos != null && (pos != livingEntity.blockPosition() || !flag.get()))
+                    .toList();
+            for (var pos : filtered) {
+                    // Remove Light Block
+                    livingEntity.level().setBlock(pos, initialState, 3);
+                    //lastLightPos.get(livingEntity.getUUID()).remove(pos);
             }
         }
     }
