@@ -25,7 +25,9 @@ public class LakeOasisFeature extends Feature<NoneFeatureConfiguration> {
     //TODO: Make a FeatureConfiguration for blocks and more customization
     private static final int Y_THRESHOLD = 20;
     private static final int GRAVITITE_PROBABILITY = 500; // 1 in N
-    private static final double ISLAND_EDGE_SMOOTHNESS = .15;
+    private static final double ISLAND_EDGE_SMOOTHNESS = .12;
+    private static final double LAKE_EDGE_SMOOTHNESS = .15;
+    private static final double INNER_PROJ_CIRCLE = .72;
 
     public LakeOasisFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
@@ -48,7 +50,7 @@ public class LakeOasisFeature extends Feature<NoneFeatureConfiguration> {
         var noise = new SimplexNoise(rand);
 
         BlockPos lobeTopCenter = topPlane.offset(ox, 0, oz);
-        generateIsland(world, lobeTopCenter, rx, ry, rz, noise);
+        generateIsland(world, lobeTopCenter, rx, ry, rz, noise, world.getRandom());
         decorateTop(world, lobeTopCenter, rx, rz, world.getRandom());
 
         var wellPos = lobeTopCenter.offset(0, -7, 0);
@@ -75,17 +77,22 @@ public class LakeOasisFeature extends Feature<NoneFeatureConfiguration> {
         for (int i = 0; i < decorations; i++) {
             int x = random.nextInt(rx * 2 + 1) - rx;
             int z = random.nextInt(rz * 2 + 1) - rz;
-            BlockPos pos = topCenter.offset(x, 0, z);
-            if (!world.getBlockState(pos).is(AetherBlocks.AETHER_GRASS_BLOCK.get()))
-                continue;
-            BlockPos above = pos.above();
-            if (!world.isEmptyBlock(above))
-                continue;
+            for (int j = 1; j <= 2; j++) {
+                BlockPos pos = topCenter.offset(x, j, z);
+                if (!world.getBlockState(pos).is(AetherBlocks.AETHER_GRASS_BLOCK.get()))
+                    continue;
+                BlockPos above = pos.above();
+                if (!world.isEmptyBlock(above))
+                    continue;
 
-            int roll = random.nextInt(2);
-            switch (roll) {
-                case 0, 2 -> {}
-                case 1 -> world.setBlock(above, DABlocks.AERLAVENDER.get().defaultBlockState(), 3);
+                int roll = random.nextInt(2);
+                switch (roll) {
+                    case 0,
+                         2 -> {
+                    }
+                    case 1 ->
+                            world.setBlock(above, DABlocks.AERLAVENDER.get().defaultBlockState(), 3);
+                }
             }
         }
         sprinkleGrass(world, topCenter, rx, rz, random);
@@ -94,14 +101,15 @@ public class LakeOasisFeature extends Feature<NoneFeatureConfiguration> {
     private void generateLake(LevelAccessor world, BlockPos topCenter, int rx, int ry, int rz, SimplexNoise noise) {
         for (int x = -rx + 4; x <= rx - 4; x++) {
             for (int z = -rz + 4; z <= rz - 4; z++) {
-                var noiseValue = noise.getValue(x * ISLAND_EDGE_SMOOTHNESS, z * ISLAND_EDGE_SMOOTHNESS);
+                var noiseValue = noise.getValue(x * LAKE_EDGE_SMOOTHNESS, z * LAKE_EDGE_SMOOTHNESS);
                 double sampleX = x + noiseValue;
                 double sampleZ = z + noiseValue;
 
-                double proj = (sampleX * sampleX) / (double) ((rx - 4) * (rx - 4)) + (sampleZ * sampleZ) / (double) ((rz - 4) * (rz - 4));                if (proj > 1.0)
+                double proj = (sampleX * sampleX) / (double) ((rx - 4) * (rx - 4)) + (sampleZ * sampleZ) / (double) ((rz - 4) * (rz - 4));
+                if (proj > 1.0)
                     continue;
 
-                int maxDepth = (int) Math.floor(ry * Math.sqrt(1.0 - proj));
+                int maxDepth = (int) Math.floor(10 * Math.sqrt(1.0 - proj));
                 if (maxDepth <= 0)
                     continue;
 
@@ -116,11 +124,11 @@ public class LakeOasisFeature extends Feature<NoneFeatureConfiguration> {
     }
 
 
-    private void generateIsland(LevelAccessor world, BlockPos topCenter, int rx, int ry, int rz, SimplexNoise noise) {
+    private void generateIsland(LevelAccessor world, BlockPos topCenter, int rx, int ry, int rz, SimplexNoise noise, RandomSource random) {
         for (int x = -rx; x <= rx; x++) {
             for (int z = -rz; z <= rz; z++) {
-                double sampleX = x + noise.getValue(x * .12, z * .12);
-                double sampleZ = z + noise.getValue(x * .12, z * .12);
+                double sampleX = x + noise.getValue(x * ISLAND_EDGE_SMOOTHNESS, z * ISLAND_EDGE_SMOOTHNESS);
+                double sampleZ = z + noise.getValue(x * ISLAND_EDGE_SMOOTHNESS, z * ISLAND_EDGE_SMOOTHNESS);
 
                 double proj = (sampleX * sampleX) / (double) (rx * rx) + (sampleZ * sampleZ) / (double) (rz * rz);
                 if (proj > 1.0)
@@ -139,8 +147,11 @@ public class LakeOasisFeature extends Feature<NoneFeatureConfiguration> {
                     var state = AetherBlocks.AETHER_GRASS_BLOCK.get().defaultBlockState();
 
                     if (dy == 0) {
-                        state = AetherBlocks.AETHER_GRASS_BLOCK.get().defaultBlockState();
-                    } else if (dy >= -2) {
+                        if(proj > INNER_PROJ_CIRCLE)
+                            state = AetherBlocks.AETHER_DIRT.get().defaultBlockState();
+                        else
+                            state = AetherBlocks.AETHER_GRASS_BLOCK.get().defaultBlockState();
+                    } else if (dy >= -1 - random.nextInt(3)) {
                         state = AetherBlocks.AETHER_DIRT.get().defaultBlockState();
                     } else {
                         if (world.getRandom().nextInt(GRAVITITE_PROBABILITY) == 0)
@@ -150,6 +161,13 @@ public class LakeOasisFeature extends Feature<NoneFeatureConfiguration> {
                     }
                     world.setBlock(pos, state, 3);
                 }
+
+                BlockPos pos = topCenter.offset(x, 1, z);
+                if (!this.canReplaceBlock(world.getBlockState(pos))) {
+                    continue;
+                }
+                if(proj > INNER_PROJ_CIRCLE)
+                    world.setBlock(pos, AetherBlocks.AETHER_GRASS_BLOCK.get().defaultBlockState(), 3);
             }
         }
         this.generateLake(world, topCenter, rx, ry, rz, noise);
