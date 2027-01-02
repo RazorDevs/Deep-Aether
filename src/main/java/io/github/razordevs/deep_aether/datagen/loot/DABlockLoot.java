@@ -205,15 +205,19 @@ public class DABlockLoot extends AetherBlockLootSubProvider {
         this.dropNone(DABlocks.SQUASH_STEM.get());
         this.dropNone(DABlocks.ATTACHED_SQUASH_STEM.get());
 
-        this.add(DABlocks.MINI_GOLDEN_GRASS.get(), this::createGoldenGrassDrops);
-        this.add(DABlocks.SHORT_GOLDEN_GRASS.get(), this::createGoldenGrassDrops);
-        this.add(DABlocks.MEDIUM_GOLDEN_GRASS.get(), this::createGoldenGrassDrops);
+        this.add(DABlocks.MINI_GOLDEN_GRASS.get(), this::createGenericGrassDrops);
+        this.add(DABlocks.SHORT_GOLDEN_GRASS.get(), this::createGenericGrassDrops);
+        this.add(DABlocks.MEDIUM_GOLDEN_GRASS.get(), this::createGenericGrassDrops);
         this.add(DABlocks.TALL_GOLDEN_GRASS.get(), (grass) -> this.createGoldenDoublePlantWithSeedDrops(grass, DABlocks.MEDIUM_GOLDEN_GRASS.get()));
         this.add(DABlocks.TALL_GLOWING_GRASS.get(), (flower) -> createSinglePropConditionTable(Blocks.TALL_GRASS, DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
         this.dropSelf(DABlocks.TALL_ALIEN_PLANT.get());
 
         this.add(DABlocks.FEATHER_GRASS.get(), this::createFeatherGrassDrops);
         this.add(DABlocks.TALL_FEATHER_GRASS.get(), this::createFeatherGrassDrops);
+
+        this.add(DABlocks.BUSHY_GRASS.get(), this::createGenericGrassDrops);
+        this.add(DABlocks.BUSHY_GRASS_SHOOTS.get(), this::createGenericGrassDrops);
+        this.add(DABlocks.HIGHLAND_SHRUB.get(), this::createGenericGrassDrops);
 
         this.add(DABlocks.GOLDEN_FLOWER.get(), (flower) -> createSinglePropConditionTable(DABlocks.GOLDEN_FLOWER.get(), DoublePlantBlock.HALF, DoubleBlockHalf.LOWER));
         this.add(DABlocks.GLOWING_SPORES.get(), this.createPetalsDrops(DABlocks.GLOWING_SPORES.get()));
@@ -386,7 +390,7 @@ public class DABlockLoot extends AetherBlockLootSubProvider {
 
 
 
-    protected LootTable.Builder createGoldenGrassDrops(Block block) {
+    protected LootTable.Builder createGenericGrassDrops(Block block) {
         return createShearsDispatchTable(block, this.applyExplosionDecay(block,
                 LootItem.lootTableItem(Items.WHEAT_SEEDS).when(LootItemRandomChanceCondition.randomChance(0.125F))
                         .apply(ApplyBonusCount.addUniformBonusCount(this.registries.holderOrThrow(Enchantments.FORTUNE), 2))))

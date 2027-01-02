@@ -36,6 +36,8 @@ import io.github.razordevs.deep_aether.world.feature.tree.DATreeGrower;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
@@ -75,8 +77,26 @@ public class DABlocks {
 	public static final DeferredBlock<Block> MEDIUM_GOLDEN_GRASS = registerBlock("medium_golden_grass", ()-> new GoldenGrassPlant(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS)));
 	public static final DeferredBlock<Block> TALL_GOLDEN_GRASS = registerBlock("tall_golden_grass", ()-> new DoublePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS)));
 
-	public static final DeferredBlock<Block> FEATHER_GRASS = registerBlock("feather_grass", ()-> new FeatherGrassPlant(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS)));
+	public static final DeferredBlock<Block> FEATHER_GRASS = registerBlock("feather_grass", ()-> new TallGrassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS)) {
+        @Override
+        public void performBonemeal(ServerLevel level, RandomSource source, BlockPos pos, BlockState state) {
+            if (state.is(DABlocks.FEATHER_GRASS.get()) && DABlocks.TALL_FEATHER_GRASS.get().defaultBlockState().canSurvive(level, pos) && level.isEmptyBlock(pos.above())) {
+                DoublePlantBlock.placeAt(level, DABlocks.TALL_FEATHER_GRASS.get().defaultBlockState(), pos, 2);
+            }
+        }
+    });
 	public static final DeferredBlock<Block> TALL_FEATHER_GRASS = registerBlock("tall_feather_grass", ()-> new DoublePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS)));
+
+    public static final DeferredBlock<Block> BUSHY_GRASS = registerBlock("bushy_grass", ()-> new DoublePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS)));
+    public static final DeferredBlock<Block> BUSHY_GRASS_SHOOTS = registerBlock("bushy_grass_shoots", ()-> new TallGrassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS)) {
+        @Override
+        public void performBonemeal(ServerLevel level, RandomSource source, BlockPos pos, BlockState state) {
+            if (state.is(DABlocks.BUSHY_GRASS_SHOOTS.get()) && DABlocks.BUSHY_GRASS.get().defaultBlockState().canSurvive(level, pos) && level.isEmptyBlock(pos.above())) {
+                DoublePlantBlock.placeAt(level, DABlocks.BUSHY_GRASS.get().defaultBlockState(), pos, 2);
+            }
+        }
+    });
+    public static final DeferredBlock<Block> HIGHLAND_SHRUB = registerBlock("highland_shrub", ()-> new AetherShortGrassBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS)));
 
 	// WOOD
 	public static final DeferredBlock<Block> ROSEROOT_WOOD = registerBlock("roseroot_wood", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_WOOD)));
@@ -86,7 +106,7 @@ public class DABlocks {
 	public static final DeferredBlock<Block> STRIPPED_ROSEROOT_LOG = registerBlock("stripped_roseroot_log", () -> new AetherLogBlock(Block.Properties.ofFullCopy(Blocks.OAK_LOG)));
 	public static final DeferredBlock<Block> ROSEROOT_PLANKS = registerBlock(300, "roseroot_planks", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)));
 	public static final DeferredBlock<Block> ROSEROOT_STAIRS = registerBlock("roseroot_stairs", () -> new StairBlock(DABlocks.ROSEROOT_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD)));
-	public static final DeferredBlock<SlabBlock> ROSEROOT_SLAB = registerBlock("roseroot_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB)));
+	public static final DeferredBlock<Block> ROSEROOT_SLAB = registerBlock("roseroot_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB)));
 	public static final DeferredBlock<Block> ROSEROOT_FENCE = registerBlock("roseroot_fence", () -> new FenceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE)));
 	public static final DeferredBlock<Block> ROSEROOT_FENCE_GATE = registerBlock("roseroot_fence_gate", () -> new FenceGateBlock(DAWoodTypes.ROSEROOT, Block.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE)));
 	public static final DeferredBlock<Block> ROSEROOT_PRESSURE_PLATE = registerBlock("roseroot_pressure_plate", () -> new PressurePlateBlock(DAWoodTypes.ROSEROOT_BLOCK_SET, Block.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE)));
@@ -312,6 +332,7 @@ public class DABlocks {
 	public static final DeferredBlock<Block> AERSMOG = registerBlock("aersmog", () -> new AersmogBlock((Block.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(0.3F).sound(SoundType.WOOL).noOcclusion().dynamicShape().isRedstoneConductor(DABlocks::never).isSuffocating(DABlocks::never).isViewBlocking(DABlocks::never).forceSolidOn())));
 	public static final DeferredBlock<Block> CHROMATIC_AERCLOUD = registerBlock("chromatic_aercloud", () -> new ChromaticAercloudBlock(Block.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.3F).sound(SoundType.WOOL).noOcclusion().dynamicShape().isRedstoneConductor(DABlocks::never).isSuffocating(DABlocks::never).isViewBlocking(DABlocks::never)));
 	public static final DeferredBlock<Block> STERLING_AERCLOUD = registerBlock("sterling_aercloud", () -> new SterlingAercloudBlock(Block.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.3F).sound(SoundType.WOOL).noOcclusion().dynamicShape().isRedstoneConductor(DABlocks::never).isSuffocating(DABlocks::never).isViewBlocking(DABlocks::never)));
+
 
 	//PLANTS
 	public static final DeferredBlock<Block> RADIANT_ORCHID = registerBlock("radiant_orchid", () -> new FlowerBlock(MobEffects.MOVEMENT_SPEED, 100, BlockBehaviour.Properties.of().noCollission().sound(SoundType.GRASS).instabreak().lightLevel(s -> 8)));
@@ -677,6 +698,9 @@ public class DABlocks {
 		fireBlockAccessor.callSetFlammable(DABlocks.SHORT_GOLDEN_GRASS.get(), 60, 100);
 		fireBlockAccessor.callSetFlammable(DABlocks.MEDIUM_GOLDEN_GRASS.get(), 60, 100);
 		fireBlockAccessor.callSetFlammable(DABlocks.TALL_GOLDEN_GRASS.get(), 60, 100);
+        fireBlockAccessor.callSetFlammable(DABlocks.BUSHY_GRASS.get(), 60, 100);
+        fireBlockAccessor.callSetFlammable(DABlocks.BUSHY_GRASS_SHOOTS.get(), 60, 100);
+        fireBlockAccessor.callSetFlammable(DABlocks.HIGHLAND_SHRUB.get(), 60, 100);
 
 		fireBlockAccessor.callSetFlammable(DABlocks.ROSEROOT_FENCE_GATE.get(), 5, 20);
 		fireBlockAccessor.callSetFlammable(DABlocks.ROSEROOT_FENCE.get(), 5, 20);

@@ -56,6 +56,7 @@ public class DAPlacedFeatures {
     public static final ResourceKey<PlacedFeature> PATCH_SQUASH = createKey("patch_squash");
 
     public static final ResourceKey<PlacedFeature> AERGLOW_FOREST_GRASS = createKey("aerglow_forest_grass");
+    public static final ResourceKey<PlacedFeature> SACRED_LANDS_GRASS = createKey("sacred_lands_grass");
 
     public static final ResourceKey<PlacedFeature> SKYJADE = createKey("skyjade_ore");
     public static final ResourceKey<PlacedFeature> MORE_SKYJADE = createKey("more_skyjade_ore");
@@ -204,6 +205,10 @@ public class DAPlacedFeatures {
 
 
         register(context, AERGLOW_FOREST_GRASS, configuredFeatures.getOrThrow(DAConfiguredFeatures.ROSEROOT_FOREST_GRASS),
+                CountPlacement.of(3),
+                InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
+
+        register(context, SACRED_LANDS_GRASS, configuredFeatures.getOrThrow(DAConfiguredFeatures.SACRED_LANDS_GRASS),
                 CountPlacement.of(3),
                 InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome());
 

@@ -123,6 +123,7 @@ public class DAConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROSEROOT_FOREST_GRASS = createKey("roseroot_forest_grass");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROSEROOT_TREES_PLACEMENT = createKey("roseroot_trees_placement");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_ROSEROOT_TREES_PLACEMENT = createKey("blue_roseroot_trees_placement");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SACRED_LANDS_GRASS = createKey("sacred_lands_grass");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AETHER_CATTAILS_PATCH =  createKey("aether_cattails_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GOLDEN_GRASS_PATCH = createKey("golden_grass_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GOLDEN_GROVE_GRASS_PATCH = createKey("golden_grove_grass_patch");
@@ -511,6 +512,13 @@ public class DAConfiguredFeatures {
         register(context, HOLYSTONE_SPIKE, DAFeatures.HOLYSTONE_SPIKE.get(), FeatureConfiguration.NONE);
 
         register(context, LAKE_OASIS, DAFeatures.LAKE_OASIS.get(), FeatureConfiguration.NONE);
+
+        register(context, SACRED_LANDS_GRASS, Feature.RANDOM_PATCH,
+                NitrogenConfiguredFeatureBuilders.grassPatch(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+                        .add(DAFeatureStates.BUSHY_GRASS_SHOOTS,12)
+                        .add(DAFeatureStates.BUSHY_GRASS,3)
+                        .add(Blocks.SHORT_GRASS.defaultBlockState(),6)
+                        .add(DAFeatureStates.HIGHLAND_SHRUB,2)), 90));
     }
     private static <FC extends FeatureConfiguration, F extends Feature<FC>> void register(BootstrapContext<ConfiguredFeature<?, ?>> context, ResourceKey<ConfiguredFeature<?, ?>> key, F feature, FC configuration) {
         context.register(key, new ConfiguredFeature<>(feature, configuration));

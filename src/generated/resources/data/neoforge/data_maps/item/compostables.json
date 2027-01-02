@@ -24,6 +24,12 @@
     "deep_aether:blue_roseroot_sapling": {
       "chance": 0.3
     },
+    "deep_aether:bushy_grass": {
+      "chance": 0.3
+    },
+    "deep_aether:bushy_grass_shoots": {
+      "chance": 0.3
+    },
     "deep_aether:cloudbloom_bouquet": {
       "chance": 0.1
     },
@@ -74,6 +80,9 @@
     },
     "deep_aether:goldenleaf_berries": {
       "chance": 0.2
+    },
+    "deep_aether:highland_shrub": {
+      "chance": 0.3
     },
     "deep_aether:iaspove": {
       "chance": 0.3

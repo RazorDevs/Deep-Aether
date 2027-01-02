@@ -79,7 +79,10 @@ public class DABlockTagData extends BlockTagsProvider {
                 DABlocks.IASPOVE.get(),
                 DABlocks.FEATHER_GRASS.get(),
                 DABlocks.TALL_FEATHER_GRASS.get(),
-                DABlocks.TALL_GLOWING_GRASS.get()
+                DABlocks.TALL_GLOWING_GRASS.get(),
+                DABlocks.BUSHY_GRASS.get(),
+                DABlocks.BUSHY_GRASS_SHOOTS.get(),
+                DABlocks.HIGHLAND_SHRUB.get()
         );
         tag(AetherTags.Blocks.AETHER_ANIMALS_SPAWNABLE_ON).add(
                 DABlocks.GOLDEN_GRASS_BLOCK.get(),

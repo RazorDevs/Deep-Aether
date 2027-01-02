@@ -344,6 +344,9 @@ public class DAItemModelData extends AetherItemModelProvider {
         this.itemBlock(DABlocks.AERCLOUD_ROOTS.get());
 
         this.itemBlockFlat(DABlocks.FEATHER_GRASS.get());
+        this.itemBlockFlatName(DABlocks.BUSHY_GRASS.get(), "bushy_grass_bottom");
+        this.itemBlockFlat(DABlocks.BUSHY_GRASS_SHOOTS.get());
+        this.itemBlockFlat(DABlocks.HIGHLAND_SHRUB.get());
         this.itemBlockFlatName(DABlocks.TALL_FEATHER_GRASS.get(), "tall_feather_grass_top");
         this.itemBlockFlatName(DABlocks.TALL_ALIEN_PLANT.get(), "tall_alien_plant_top");
 

@@ -61,10 +61,16 @@ public class LakeOasisFeature extends Feature<NoneFeatureConfiguration> {
     private void sprinkleGrass(LevelAccessor world, BlockPos topCenter, int rx, int rz, RandomSource random) {
         for (int x = -rx; x <= rx; x++) {
             for (int z = -rz; z <= rz; z++) {
-                if (random.nextFloat() < 0.1f) {
+                if (random.nextFloat() < 0.15f) {
                     BlockPos pos = topCenter.offset(x, 0, z);
                     if (world.getBlockState(pos).is(AetherBlocks.AETHER_GRASS_BLOCK.get()) && world.isEmptyBlock(pos.above())) {
-                        world.setBlock(pos.above(), DABlocks.FEATHER_GRASS.get().defaultBlockState(), 3);
+                        BlockState state;
+                        if(random.nextBoolean()){
+                            state = DABlocks.BUSHY_GRASS.get().defaultBlockState();
+                        } else {
+                            state = DABlocks.BUSHY_GRASS_SHOOTS.get().defaultBlockState();
+                        }
+                        world.setBlock(pos.above(), state, 3);
                     }
                 }
             }
@@ -91,7 +97,7 @@ public class LakeOasisFeature extends Feature<NoneFeatureConfiguration> {
                          2 -> {
                     }
                     case 1 ->
-                            world.setBlock(above, DABlocks.AERLAVENDER.get().defaultBlockState(), 3);
+                            world.setBlock(above, DABlocks.HIGHLAND_SHRUB.get().defaultBlockState(), 3);
                 }
             }
         }
